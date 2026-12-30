@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="NotchBuddy/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="96" alt="Coucou icon">
+<img src="NotchBuddy/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="96" alt="Ícone do Coucou">
 
 # Coucou
 
-**A tiny friend that lives in your Mac's notch — or at the top of your screen on Windows and Linux — and keeps an eye on your AI coding agent sessions. And now on your phone too: iPhone and Android.**
+**Um amiguinho que mora no notch do seu Mac — ou no topo da tela no Windows e no Linux — e fica de olho nas sessões dos seus agentes de programação com IA. E agora no seu celular também: iPhone e Android.**
 
-Approve permissions, watch your agents work, drop a file, chat with Claude — all without leaving what you're doing. Walk away from your Mac and Mochi follows you to your iPhone: Lock Screen, Dynamic Island, widgets, Siri.
+Aprove permissões, acompanhe seus agentes trabalhando, solte um arquivo, converse com o Claude — tudo sem sair do que você está fazendo. Saiu de perto do Mac? O Mochi vai com você para o iPhone: Tela Bloqueada, Dynamic Island, widgets, Siri.
 
-**New in 0.4: Coucou is a real Mac app.** Hold a key anywhere, speak, let go: your words are pasted where you type, like Wispr Flow — free, open source, and offline with Parakeet. Record your calls without a bot in the meeting and get the transcript, the summary and the to-dos.
+**Novo na 0.4: o Coucou é um app de verdade no Mac.** Segure uma tecla em qualquer lugar, fale, solte: suas palavras são coladas onde você digita, como no Wispr Flow — grátis, código aberto e offline com o Parakeet. Grave suas chamadas sem nenhum bot na reunião e receba a transcrição, o resumo e as tarefas.
 
 <a href="https://louisraille.fr/botan"><img src="docs/media/botan.svg" width="40" alt="Botan"></a>
 
-**New: Botan. Mochi is leaving the notch.** Botan snaps onto the back of your iPhone. **[Join the founders list ↗](https://louisraille.fr/botan)**
+**Novidade: Botan. O Mochi está saindo do notch.** O Botan se prende na parte de trás do seu iPhone. **[Entre na lista de fundadores ↗](https://louisraille.fr/botan)**
 
 [![Botan: founders list open](https://img.shields.io/badge/Botan-founders%20list%20open-FF5A24)](https://louisraille.fr/botan)
 [![Version](https://img.shields.io/github/v/release/Louis-CFM/coucou?filter=v*&label=version&color=0A84FF)](https://github.com/Louis-CFM/coucou/releases)
@@ -27,270 +27,270 @@ Approve permissions, watch your agents work, drop a file, chat with Claude — a
 ![Code: MIT](https://img.shields.io/badge/code-MIT-green)
 ![GitHub stars](https://img.shields.io/github/stars/Louis-CFM/coucou?style=social)
 
-<img src="docs/media/demo.gif" width="760" alt="Coucou in action">
+<img src="docs/media/demo.gif" width="760" alt="Coucou em ação">
 
 </div>
 
 ---
 
-## Why
+## Por quê
 
-Some studios showed off gorgeous notch companions… and never let anyone use them.
-**Coucou is the open version.** Every line of code is open source under the MIT License: read it, fork it, learn from it. The Coucou name, Mochi and the sounds stay © Louis Raillé (see [License](#license)).
+Alguns estúdios exibiram companheiros de notch lindíssimos… e nunca deixaram ninguém usá-los.
+**O Coucou é a versão aberta.** Cada linha de código é open source sob a Licença MIT: leia, faça um fork, aprenda com ele. O nome Coucou, o Mochi e os sons continuam © Louis Raillé (veja [Licença](#licença)).
 
-Meet **Mochi**: a soft little squircle with big eyes that pops out of your notch, waves hello, follows your cursor with its eyes, gets annoyed when you poke it (and dizzy if you insist), and tells you the moment Claude Code needs you.
+Conheça o **Mochi**: um quadradinho arredondado e fofo, de olhos grandes, que sai do notch, dá tchau, segue o cursor com os olhos, fica irritado quando você o cutuca (e tonto se você insistir) e avisa no instante em que o Claude Code precisa de você.
 
-## Botan: Mochi in real life
+## Botan: o Mochi na vida real
 
 <a href="https://louisraille.fr/botan"><img src="docs/media/botan.svg" width="64" alt="Botan" align="right"></a>
 
-Mochi is leaving the notch. **Botan** is my next project: it snaps onto the back of your iPhone, and I'm building it in public.
+O Mochi está saindo do notch. O **Botan** é meu próximo projeto: ele se prende na parte de trás do seu iPhone, e estou construindo em público.
 
-The founders list is open: join it to follow the build and hear everything first. **[Join the founders ↗](https://louisraille.fr/botan)**
+A lista de fundadores está aberta: entre para acompanhar a construção e saber de tudo primeiro. **[Entre para os fundadores ↗](https://louisraille.fr/botan)**
 
-## Coucou on the Mac: dictation, notes, one window
+## Coucou no Mac: ditado, notas, uma janela
 
 <div align="center">
-<img src="docs/media/hub-dictation.png" width="760" alt="The Coucou window: the Dictation page with today's dictations, words dictated, speed and days in a row">
+<img src="docs/media/hub-dictation.png" width="760" alt="A janela do Coucou: a página Ditado com os ditados de hoje, palavras ditadas, velocidade e dias seguidos">
 </div>
 
-Since 0.4, Coucou has its own window and sits in the Dock. On the left, **Flow** — everything about your voice — and **Notch**, all the settings of the island. *(macOS, GitHub build)*
+Desde a 0.4, o Coucou tem sua própria janela e fica no Dock. À esquerda, o **Flow** — tudo sobre a sua voz — e o **Notch**, todos os ajustes da ilha. *(macOS, build do GitHub)*
 
-- 🎙️ **Flow dictation** — hold a key anywhere on the Mac (right ⌥ by default, or fn, right ⌘ or right ⌃), speak, let go: your words are pasted where you type, in any app. Two quick taps for hands-free (or one, with a setting), Esc to cancel, ⌃⌘V to paste the last one again. Your clipboard gets back what it held.
-- 💊 **The pill** — a small see-through pill at the bottom of the screen (or on its left or right edge). Hover it for a toolbar: dictate, record a call, open Coucou. While you speak, Mochi listens and nine dots follow your voice.
-- 🦜 **Parakeet, offline** — run NVIDIA's Parakeet on your Mac's Neural Engine through [FluidAudio](https://github.com/FluidInference/FluidAudio): more accurate, 25 languages, nothing leaves your Mac. One click to download (about 650 MB), Apple silicon only. Until then the Mac's own recognition is used.
-- ✍️ **Your words, your way** — a dictionary of names Coucou always spells right, replacements, snippets (say a short phrase, paste a whole text), and an optional clean-up by Claude, on your Claude plan through Claude Code or with your own key: as said, natural or polished, per app.
-- 📝 **Notetaker** — click Record a call: Coucou records your microphone and what your Mac plays, no bot joins the call. Then you get the transcript person by person, a summary, the key points and the to-dos, written by Claude with your key or by Apple Intelligence on your Mac. The audio is deleted once the transcript is written. Tell the people in the call that you record.
-- 📊 **Statistics** — words dictated, time saved, words per minute, days in a row and the apps you dictate in. Counted on your Mac, never sent anywhere.
-
-<table>
-<tr>
-<td width="33%"><img src="docs/media/hub-statistics.png" alt="Statistics: words dictated, time saved, speed, words per day and where you dictate"></td>
-<td width="33%"><img src="docs/media/hub-styles.png" alt="Styles: an optional clean-up by Claude, as said, natural or polished, per app"></td>
-<td width="33%"><img src="docs/media/hub-settings.png" alt="Settings: the key to hold, where the pill is, hands-free, paste again and cancel"></td>
-</tr>
-</table>
-
-Since 0.7, two more sections *(macOS, GitHub build)*:
-
-- 🧠 **Memory** — Coucou remembers your Claude Code sessions and your Claude conversations: search them, fly through your projects as a galaxy, see the tasks you keep asking Claude (and turn them into skills), and which memories help the most. Claude Code reads it too, only what relates to what you ask. On your Mac only: `npm install -g coucou-brain`, then `brain index`.
-- 🍡 **Mochis** — small agents that work from that memory: a morning brief of what moved on your projects, a draft reply when a mail arrives, or any task you write for them. They can only write, run on your Claude subscription through Claude Code, show up in the notch when they're done, and never send anything without your click. Since 0.8, nine ready-made Mochis work on your repositories too — Night Shift fixes labelled issues at night, PR Reviewer reviews new PRs, CI Fixer, Issue Triage, Prod Watch… — each in its own copy of the repository, with no network: a draft PR, a review or a reply waits for your click. Since 0.9, **Coucou Cloud** keeps them working while your Mac sleeps — every ready-made Mochi but the Memory Gardener (your memory stays on your Mac), on your own Anthropic key, $9 a month; everything on your Mac stays free. Since 0.10, Mochis work as **teams with a lead** that reports for them, talk to you on **Telegram and WhatsApp**, **PR Triage** ranks your whole pull request queue every Monday, and you make your own Mochi in 4 steps or import a team from the community.
-- 📋 **Copies and Screenshots** *(since 0.10)* — Memory keeps the last texts you copy (keep one, and Claude can sum it up or correct it) and every ⌘⇧S and ⌘⇧2 screenshot for 30 days.
-
-### Plans
-
-Everything on your Mac is free and open source, for good: the notch, your agents, Flow, Memory and the Mochis, on your own Claude subscription.
-
-**Coucou Cloud** keeps your Mochis working while your Mac is closed: **$9 a month**, up to 9 Mochis in the Cloud, the AI on your own Anthropic key (you pay Anthropic directly, Coucou adds nothing on top). How it works:
-
-1. In Coucou, **Mochis → Cloud**: sign in with GitHub (a code shown in Coucou).
-2. Give your Anthropic key: the Cloud checks it, then keeps it encrypted.
-3. Install the Coucou Cloud app on the repositories your Mochis may work on.
-4. Subscribe on Stripe, in your browser (Coucou never sees your card), and move a Mochi to the Cloud with its switch.
-
-What a Mochi made still waits for your click: a review, a reply, or a draft PR on a branch of its own, never on your main branch. Cancel in one click. Solo, Pro and Max, with the AI included and no key to set up, are coming.
-
-In Coucou (0.10 or later), click **Plans** next to Coucou's name in its window, or use the **Open the plans in Coucou** button on [the website](https://louis-cfm.github.io/coucou/#plans). If Coucou is free for you and saves you time, you can also [buy Mochi a coffee](https://buy.stripe.com/dRm6oGbfa7Kqcqs0hxes003) ☕
-
-Flow dictation and the Notetaker are on the Mac for now; Windows and Linux are next.
-
-## Features
-
-- 🤖 **Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Copilot CLI, Muse Code, OpenCode, Amp, Hermes, Claude Desktop and other agents, live** — see every session in your notch: what it reads, edits and runs, step by step. Tag a hook payload with `coucou_agent` to give any agent its own pill (see [`docs/AGENTS.md`](docs/AGENTS.md)). Finished? Mochi does a happy little jump.
-- See what Claude is editing, live in the notch: each file modification shows the file name and +N −M counts in the ticker, tap to read the full diff
-- ✅ **Approve and answer from the notch** — Claude Code permission requests show up with **Allow / Deny / Always**; `AskUserQuestion` prompts show the choices right in the notch (single or multi-select, up to 4 questions). One click, or "Reply in terminal" to fall back to the CLI. Codex also gets Allow / Deny.
-- 🧑‍💻 **Jump to the right terminal** — open the exact terminal window of a session *(macOS)*.
-- 💬 **Chat with Claude, Gemini, OpenAI, DeepSeek, Qwen, Moonshot, or a local model (Ollama / LM Studio)** — click the model name above the chat box to switch provider and pick a model. Cloud providers use your own API key; local providers connect to a server running on your Mac. **No API key? Use your subscription**: switch it on in Settings → Chat and the chat goes through the official terminal tool you already pay for, signed in with your own account — Claude Code, Antigravity CLI or Gemini CLI, Codex CLI (ChatGPT), Cursor CLI or GitHub Copilot CLI *(GitHub build, Windows, Linux)*. *(Gemini, OpenAI, DeepSeek, Qwen, Moonshot and local models: macOS)*
-- 📈 **Portfolio pill** *(macOS)* — track your crypto across 16 networks (Bitcoin, Ethereum, Solana, Polygon, BNB, Avalanche, Arbitrum, Optimism, Base, Dogecoin, Litecoin, TRON, XRP, Cardano, Cosmos, NEAR) and 5 exchanges (Binance, OKX, Bybit, Kraken, Coinbase) in the notch. Live balances, 7-day sparklines and 24-hour price change per holding. Read-only API keys for exchanges, public addresses for wallets — nothing leaves your Mac.
-- 📊 **Claude plan usage** *(macOS, GitHub build)* — a small pill in the notch header shows your 5-hour and weekly Claude plan limits. Enable it from Settings → Agents → Plan usage. Pro and Max plans only.
-- 📊 **Codex plan usage** *(macOS, GitHub build)* — a Codex pill next to it shows your Codex limits and how many free resets you have left, read from the Codex CLI. Turn it on in Settings → Agents → Plan usage.
-- 📋 **Declare the tools you use** — open Settings → Active pills and pick your main workspace tool (VS Code, Cursor, Codex or Antigravity), then toggle up to 4 more: Gemini CLI, Anthropic, Google AI, OpenAI, Ollama, LM Studio and service integrations *(macOS)*.
-- ✉️ **Mail in the notch** *(macOS GitHub build: Apple Mail; Windows: classic Outlook)* — search every inbox and filter (Unread, Important, Today), read a message and act on it: reply, mark as read, important, junk. Coucou → Mail sorts new messages for you with your rules, banned words and VIPs, every action listed with Undo; nothing is ever deleted. Turn on **Mail** in the chat and the AI can prepare a plan — sorting, reply drafts, a mail merge with each recipient's page of a PDF — that runs only when you click Run.
-- 📎 **Drop a file on the notch** — Mochi turns into a box and swallows it, then ask a question about it or send it by email *(email: macOS, Mail.app)*.
-- 🖥️ **Mochi on the desktop** — drag Mochi out of the island to set him loose on your desktop: he floats as a 120 pt companion, follows your cursor, wears his outfit, reacts to alerts by flying home and flying back, and comes back where you left him on next launch.
-- 🪟 **Drag Mochi onto any window** — attach that window as context for Claude *(macOS)*.
-- 🔌 **Integrations** — Stripe payments, n8n workflows, GitHub (open PRs, reviews requested, CI status), Vercel deployments, Resend emails, Notion, Cal.com. Each one gets its own little colored Mochi.
-- 🎵 **Apple Music pill** *(macOS, GitHub build)* — add the Apple Music pill in Settings → Active pills to see what's playing and control playback from the notch; Mochi dances while it plays.
-- 🎧 **Spotify pill** *(macOS, GitHub build)* — add the Spotify pill in Settings → Active pills: album cover, title and artist, a progress bar you drag to seek, play/pause, previous/next, shuffle, repeat and volume, right from the notch; Mochi dances while it plays.
-- 🎧 **Yandex Music pill** *(macOS, GitHub build; Windows)* — add the Yandex Music pill in Settings → Active pills: title and artist, a progress bar you drag to seek, play/pause and previous/next, right from the notch; Mochi dances while it plays. On the Mac it reads the system's Now Playing — no permission, no account, but no cover or volume; on Windows it uses the media controls, with the cover and the mixer volume.
-- 👗 **Dress Mochi up** — right-click him for the wardrobe. He also dresses up for the seasons on his own.
-- ⌨️ **Keyboard shortcuts** — open the chat, jump to an alert or a terminal, switch pills, mute, send Mochi to the desktop or open the wardrobe from anywhere; all customizable in Settings → Shortcuts.
-- 🎭 **A real character** — idle breathing, blinks, eyes on a sphere that follow your mouse, emotes, 28 handcrafted sounds, a greeting on launch.
-- 🔊 **Your own sounds** *(macOS)* — drop a file named like one of Mochi's sounds (`finish.wav`, `approval.mp3`…) in Settings → General → Sound → **Open sounds folder** to replace it.
-- 🗣️ **« OK Coucou »** *(macOS, GitHub build)* — talk to Mochi like Jarvis. Say « OK Coucou », then ask: « how much did I make on Stripe today? », « swap GitHub for Stripe », « play some Daft Punk », « who won the game last night? », « send an email to Enzo to tell him the image is ready ». Claude is the brain (your own Anthropic API key, set in Settings → Chat); speech recognition runs on your Mac, and only your words and the data Coucou reads to answer go to Anthropic, never audio. Mochi listens, thinks and answers out loud; emails open in the notch and leave only when you click Send. Settings → Voice.
-- 🎙️ **Dictate in the chat** *(macOS, GitHub build)* — click the mic next to the chat field and talk in any of your languages (Coucou picks the one you spoke, or right-click the mic to choose); speech recognition runs on your Mac when it supports it.
-- ↘️ **The notch or a corner** *(macOS, GitHub build)* — put Coucou in any corner of the screen: drag Mochi there, or Settings → General → Display → Position. A small tile with Mochi at rest; open, the other pills sit on a quarter circle around him.
-- 🔎 **Search the settings** — type in the Coucou window's sidebar to find any setting *(macOS GitHub build, Windows, Linux)*.
-- 🫥 **Invisible when idle** — hides away when nothing is running, peeks out when you hover the notch (the top edge of the screen on Windows and Linux).
-- 🖥️ **Any Mac, notch or not** — on an iMac, a Mac mini, or a MacBook with its lid closed on an external display, Mochi sits in a small bar at the top of the screen. With several displays, pick his screen in Settings → General, or let him follow your mouse *(macOS)*.
-- 📱 **Coucou on iPhone** — your sessions, approvals and services in your pocket, with Live Activities, widgets and Siri. See [Coucou on iPhone](#coucou-on-iphone).
-- 🤖 **Coucou for Android** — your agents, approvals with your fingerprint, questions, chat and home-screen widgets on an Android phone, linked to Coucou on Windows or Linux over your Wi-Fi. By [@Rhytam23](https://github.com/Rhytam23). See [Coucou for Android](#coucou-for-android).
-- 📅 **Weekly recap** *(macOS)* — every Monday morning Coucou shows a summary of the past week: time coding, sessions, files, lines changed, commands, permissions, top agent and project, busiest day and longest session. Share it as a 1080 × 1920 image with Mochi — project names optional. All local, no sync.
-- 🌍 **16 languages** — English, 简体中文, 繁體中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, Türkçe, ไทย, 한국어, 日本語. Pick one in Settings → General → Language; Traditional Chinese and Thai are on the Mac only for now. Community translations welcome.
-- 🔒 **Private by design** — no telemetry, no account. Keys live in your macOS Keychain, Windows Credential Manager or Linux Secret Service (GNOME Keyring, KWallet). The app only talks to the services you plug in (and, once you agree, to GitHub's releases API to tell you about new versions).
-
-## Coucou on iPhone
-
-The Mac app does the work; the iPhone app keeps you in the loop when you step away. It goes as far into the Apple ecosystem as a dev tool can:
+- 🎙️ **Ditado do Flow** — segure uma tecla em qualquer lugar do Mac (⌥ direito por padrão, ou fn, ⌘ direito ou ⌃ direito), fale, solte: suas palavras são coladas onde você digita, em qualquer app. Dois toques rápidos para mãos livres (ou um, com um ajuste), Esc para cancelar, ⌃⌘V para colar o último de novo. Sua área de transferência volta ao que tinha.
+- 💊 **A pílula** — uma pequena pílula translúcida na parte de baixo da tela (ou na borda esquerda ou direita). Passe o mouse para ver uma barra de ferramentas: ditar, gravar uma chamada, abrir o Coucou. Enquanto você fala, o Mochi escuta e nove pontinhos acompanham sua voz.
+- 🦜 **Parakeet, offline** — rode o Parakeet da NVIDIA no Neural Engine do seu Mac via [FluidAudio](https://github.com/FluidInference/FluidAudio): mais preciso, 25 idiomas, nada sai do seu Mac. Um clique para baixar (cerca de 650 MB), só Apple silicon. Até lá, usa o reconhecimento do próprio Mac.
+- ✍️ **Suas palavras, do seu jeito** — um dicionário de nomes que o Coucou sempre escreve certo, substituições, trechos (diga uma frase curta, cole um texto inteiro) e uma revisão opcional pelo Claude, no seu plano Claude via Claude Code ou com sua própria chave: como foi dito, natural ou caprichado, por app.
+- 📝 **Notetaker** — clique em Gravar uma chamada: o Coucou grava seu microfone e o que o Mac toca, nenhum bot entra na chamada. Depois você recebe a transcrição pessoa por pessoa, um resumo, os pontos principais e as tarefas, escritos pelo Claude com sua chave ou pelo Apple Intelligence no seu Mac. O áudio é apagado assim que a transcrição fica pronta. Avise às pessoas da chamada que você está gravando.
+- 📊 **Estatísticas** — palavras ditadas, tempo economizado, palavras por minuto, dias seguidos e os apps em que você dita. Contados no seu Mac, nunca enviados a lugar nenhum.
 
 <table>
 <tr>
-<td colspan="3" align="center"><img src="docs/media/iphone-live-activity.jpg" width="520" alt="Mochi on the Lock Screen, waiting for your OK with Deny and Allow"></td>
-</tr>
-<tr>
-<td width="33%"><img src="docs/media/iphone-approval.jpg" alt="A permission request on the iPhone, Allow with Face ID"></td>
-<td width="33%"><img src="docs/media/iphone-session.jpg" alt="A Claude Code session on the iPhone: the prompt, what it did, Claude's answer and the next instruction"></td>
-<td width="33%"><img src="docs/media/iphone-widgets.jpg" alt="Home Screen widgets with each agent's and service's Mochi"></td>
+<td width="33%"><img src="docs/media/hub-statistics.png" alt="Estatísticas: palavras ditadas, tempo economizado, velocidade, palavras por dia e onde você dita"></td>
+<td width="33%"><img src="docs/media/hub-styles.png" alt="Estilos: uma revisão opcional pelo Claude, como foi dito, natural ou caprichado, por app"></td>
+<td width="33%"><img src="docs/media/hub-settings.png" alt="Ajustes: a tecla a segurar, onde fica a pílula, mãos livres, colar de novo e cancelar"></td>
 </tr>
 </table>
 
-- 🏝️ **Live Activity and Dynamic Island** — lock your Mac while an agent works and Mochi moves to your iPhone's Lock Screen and Dynamic Island with the agent's state, then comes back to the notch when you unlock. **Allow** or **Deny** a permission right from the Lock Screen, without opening the app.
-- 🔔 **Notifications you can act on** — Allow, Review or Deny a permission, pick an answer to Claude's question, or reply to a finished agent, straight from the notification.
-- 🔐 **Face ID on every Allow** — nothing runs on your Mac without your explicit tap; your Mac only applies a decision meant for the exact request it is waiting on.
-- 💬 **Talk to your agents** — follow each session live (steps, diffs, the last turn), answer questions, and send the next instruction to your Mac by text or voice.
-- 🧩 **Widgets, Control Center, Siri and Shortcuts** — home and Lock Screen widgets, a Control Center control, ask Siri how your agents are doing or send Claude an instruction, in Siri and Shortcuts.
-- 🔎 **Spotlight and Focus** — find past turns in Spotlight; a Focus filter shows only the agents waiting for you.
-- 📊 **Your services up close** — GitHub, Vercel, Stripe, Cal.com, n8n, Notion, Resend: your Mac reads their APIs with the keys in its Keychain and the iPhone shows the figures and lists. Safe actions (re-run CI, redeploy, merge a PR, pause a workflow) behind Face ID; nothing that moves money or sends an email.
-- 🫧 **Liquid Glass, native to the bone** — SwiftUI, tabs, zoom transitions, context menus, swipe actions, alternate icons, Mochi at 120 Hz.
-- 🔒 **Through your own iCloud** — sessions sync through your private CloudKit database; project names, commands and questions are encrypted with your iCloud keys. No Coucou server sees your projects, commands or keys. Turn it on in the Mac app: Settings → General → iPhone.
+Desde a 0.7, mais duas seções *(macOS, build do GitHub)*:
 
-**Get it on your iPhone in 3 steps:** install Coucou on your iPhone ([Join the TestFlight beta](https://testflight.apple.com/join/3GpeHv2b) — free, App Store coming soon), turn on **Settings → General → iPhone** in the Mac app (0.1.9 or later), and use the same Apple Account in iCloud on both. Full guide, troubleshooting and build-it-yourself: [docs/IPHONE.md](docs/IPHONE.md).
+- 🧠 **Memória** — o Coucou lembra das suas sessões do Claude Code e das suas conversas com o Claude: pesquise nelas, sobrevoe seus projetos como uma galáxia, veja as tarefas que você vive pedindo ao Claude (e transforme-as em skills) e quais memórias mais ajudam. O Claude Code também a lê, só o que tem a ver com o que você pede. Só no seu Mac: `npm install -g coucou-brain`, depois `brain index`.
+- 🍡 **Mochis** — pequenos agentes que trabalham a partir dessa memória: um resumo matinal do que mudou nos seus projetos, um rascunho de resposta quando chega um e-mail, ou qualquer tarefa que você escrever para eles. Eles só podem escrever, rodam na sua assinatura do Claude via Claude Code, aparecem no notch quando terminam e nunca enviam nada sem o seu clique. Desde a 0.8, nove Mochis prontos também trabalham nos seus repositórios — o Night Shift corrige issues marcadas à noite, o PR Reviewer revisa PRs novos, CI Fixer, Issue Triage, Prod Watch… — cada um na sua própria cópia do repositório, sem rede: um PR em rascunho, uma revisão ou uma resposta esperam o seu clique. Desde a 0.9, o **Coucou Cloud** mantém eles trabalhando enquanto o Mac dorme — todos os Mochis prontos menos o Memory Gardener (sua memória fica no seu Mac), na sua própria chave da Anthropic, US$ 9 por mês; tudo no seu Mac continua grátis. Desde a 0.10, os Mochis trabalham como **equipes com um líder** que reporta por eles, falam com você no **Telegram e no WhatsApp**, o **PR Triage** classifica toda a sua fila de pull requests toda segunda-feira, e você cria seu próprio Mochi em 4 passos ou importa uma equipe da comunidade.
+- 📋 **Cópias e Capturas de tela** *(desde a 0.10)* — a Memória guarda os últimos textos que você copia (guarde um, e o Claude pode resumi-lo ou corrigi-lo) e cada captura ⌘⇧S e ⌘⇧2 por 30 dias.
 
-> 📱 Want Mochi on the *back* of your iPhone too? That's [Botan](https://louisraille.fr/botan): the founders list is open.
+### Planos
 
-## Coucou for Android
+Tudo no seu Mac é grátis e open source, para sempre: o notch, seus agentes, o Flow, a Memória e os Mochis, na sua própria assinatura do Claude.
 
-**Coucou for Android** brings Mochi to Android phones. It was built by [Rhytam Biswas (@Rhytam23)](https://github.com/Rhytam23) and lives in [`android/`](android/).
+O **Coucou Cloud** mantém seus Mochis trabalhando com o Mac fechado: **US$ 9 por mês**, até 9 Mochis na nuvem, com a IA na sua própria chave da Anthropic (você paga a Anthropic diretamente, o Coucou não cobra nada a mais). Como funciona:
 
-- 🔐 **Approve from your phone** — a permission request rises over any screen, even on a locked phone; **Allow** needs your fingerprint or screen lock, **Deny** doesn't. A command too long to show in full can only be allowed on the computer.
-- 🧑‍💻 **Your agents at a glance** — the agent that needs you, the others below, plan usage and your services when the computer shares them.
-- 💬 **Answers and chat** — answer Claude Code's questions and chat through the computer's own AI keys (the keys never leave the computer).
-- 🏝️ **An island over other apps** *(optional)* — a black island drops from the camera cut-out while an agent works, plus a quick-settings tile and an ongoing notification.
-- 🧩 **Home-screen widgets** — nine of them, from a tiny Mochi to a big card with plan usage and quick buttons. Orange when something waits for you, blue while it works, green when it's done. Read-only: a request is always decided in the app.
-- 🔒 **Local and private** — the phone talks straight to your computer on your Wi-Fi, paired with a QR code and a pinned certificate. The phone link is **off by default**, and nothing listens until you turn it on.
+1. No Coucou, **Mochis → Cloud**: entre com o GitHub (um código mostrado no Coucou).
+2. Informe sua chave da Anthropic: a nuvem a verifica e depois a guarda criptografada.
+3. Instale o app Coucou Cloud nos repositórios em que seus Mochis podem trabalhar.
+4. Assine pelo Stripe, no navegador (o Coucou nunca vê seu cartão), e mova um Mochi para a nuvem com o seu interruptor.
 
-**Status:** tested on a real phone (Android 13) with the Windows app. The phone link is in **Coucou 0.4.0 for Windows and Linux**; starting a Claude Code session from the phone needs **Coucou 0.6.0 for Windows or Linux**. Download the signed APK from the [latest Android release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0). Android needs Coucou on **Windows or Linux**, or Coucou 0.6.0 or later on the **Mac** (GitHub build), Android 11 or later, and both on the same Wi-Fi. Full guide: [`android/README.md`](android/README.md).
+O que um Mochi faz continua esperando o seu clique: uma revisão, uma resposta ou um PR em rascunho num branch próprio, nunca no seu branch principal. Cancele com um clique. Os planos Solo, Pro e Max, com a IA incluída e sem chave para configurar, estão chegando.
+
+No Coucou (0.10 ou posterior), clique em **Planos** ao lado do nome do Coucou na janela, ou use o botão **Abrir os planos no Coucou** no [site](https://louis-cfm.github.io/coucou/#plans). Se o Coucou é grátis para você e economiza seu tempo, você também pode [pagar um café para o Mochi](https://buy.stripe.com/dRm6oGbfa7Kqcqs0hxes003) ☕
+
+O ditado do Flow e o Notetaker estão no Mac por enquanto; Windows e Linux são os próximos.
+
+## Recursos
+
+- 🤖 **Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Copilot CLI, Muse Code, OpenCode, Amp, Hermes, Claude Desktop e outros agentes, ao vivo** — veja cada sessão no seu notch: o que ela lê, edita e executa, passo a passo. Marque um payload de hook com `coucou_agent` para dar a qualquer agente sua própria pílula (veja [`docs/AGENTS.md`](docs/AGENTS.md)). Terminou? O Mochi dá um pulinho de alegria.
+- Veja o que o Claude está editando, ao vivo no notch: cada modificação de arquivo mostra o nome do arquivo e as contagens +N −M no letreiro; toque para ler o diff completo
+- ✅ **Aprove e responda pelo notch** — os pedidos de permissão do Claude Code aparecem com **Permitir / Negar / Sempre**; as perguntas do `AskUserQuestion` mostram as opções direto no notch (escolha única ou múltipla, até 4 perguntas). Um clique, ou "Responder no terminal" para voltar à CLI. O Codex também ganha Permitir / Negar.
+- 🧑‍💻 **Vá direto ao terminal certo** — abra a janela exata do terminal de uma sessão *(macOS)*.
+- 💬 **Converse com Claude, Gemini, OpenAI, DeepSeek, Qwen, Moonshot ou um modelo local (Ollama / LM Studio)** — clique no nome do modelo acima da caixa de chat para trocar de provedor e escolher um modelo. Provedores na nuvem usam sua própria chave de API; provedores locais se conectam a um servidor rodando no seu Mac. **Sem chave de API? Use sua assinatura**: ative em Ajustes → Chat e o chat passa pela ferramenta oficial de terminal que você já paga, com sua própria conta — Claude Code, Antigravity CLI ou Gemini CLI, Codex CLI (ChatGPT), Cursor CLI ou GitHub Copilot CLI *(build do GitHub, Windows, Linux)*. *(Gemini, OpenAI, DeepSeek, Qwen, Moonshot e modelos locais: macOS)*
+- 📈 **Pílula de Portfólio** *(macOS)* — acompanhe suas criptos em 16 redes (Bitcoin, Ethereum, Solana, Polygon, BNB, Avalanche, Arbitrum, Optimism, Base, Dogecoin, Litecoin, TRON, XRP, Cardano, Cosmos, NEAR) e 5 corretoras (Binance, OKX, Bybit, Kraken, Coinbase) no notch. Saldos ao vivo, minigráficos de 7 dias e variação de preço em 24 horas por ativo. Chaves de API somente leitura para corretoras, endereços públicos para carteiras — nada sai do seu Mac.
+- 📊 **Uso do plano Claude** *(macOS, build do GitHub)* — uma pequena pílula no cabeçalho do notch mostra seus limites de 5 horas e semanal do plano Claude. Ative em Ajustes → Agentes → Uso do plano. Só planos Pro e Max.
+- 📊 **Uso do plano Codex** *(macOS, build do GitHub)* — uma pílula do Codex ao lado mostra seus limites do Codex e quantos resets grátis ainda restam, lidos da Codex CLI. Ative em Ajustes → Agentes → Uso do plano.
+- 📋 **Declare as ferramentas que você usa** — abra Ajustes → Pílulas ativas e escolha sua ferramenta de trabalho principal (VS Code, Cursor, Codex ou Antigravity), depois ative até mais 4: Gemini CLI, Anthropic, Google AI, OpenAI, Ollama, LM Studio e integrações de serviços *(macOS)*.
+- ✉️ **E-mail no notch** *(build do GitHub no macOS: Apple Mail; Windows: Outlook clássico)* — pesquise em todas as caixas de entrada e filtre (Não lidos, Importantes, Hoje), leia uma mensagem e aja sobre ela: responder, marcar como lida, importante, lixo. Coucou → E-mail organiza as mensagens novas para você com suas regras, palavras proibidas e VIPs, cada ação listada com Desfazer; nada é apagado nunca. Ative **E-mail** no chat e a IA pode preparar um plano — organização, rascunhos de resposta, uma mala direta com a página de um PDF de cada destinatário — que só roda quando você clica em Executar.
+- 📎 **Solte um arquivo no notch** — o Mochi vira uma caixa e o engole; depois faça uma pergunta sobre ele ou envie-o por e-mail *(e-mail: macOS, Mail.app)*.
+- 🖥️ **Mochi na área de trabalho** — arraste o Mochi para fora da ilha e solte-o na sua área de trabalho: ele flutua como um companheiro de 120 pt, segue o cursor, usa sua roupa, reage aos alertas voando para casa e voltando, e reaparece onde você o deixou na próxima abertura.
+- 🪟 **Arraste o Mochi para qualquer janela** — anexe aquela janela como contexto para o Claude *(macOS)*.
+- 🔌 **Integrações** — pagamentos do Stripe, workflows do n8n, GitHub (PRs abertos, revisões solicitadas, status de CI), deploys da Vercel, e-mails do Resend, Notion, Cal.com. Cada uma ganha seu próprio Mochizinho colorido.
+- 🎵 **Pílula do Apple Music** *(macOS, build do GitHub)* — adicione a pílula do Apple Music em Ajustes → Pílulas ativas para ver o que está tocando e controlar a reprodução pelo notch; o Mochi dança enquanto toca.
+- 🎧 **Pílula do Spotify** *(macOS, build do GitHub)* — adicione a pílula do Spotify em Ajustes → Pílulas ativas: capa do álbum, título e artista, uma barra de progresso que você arrasta para avançar, tocar/pausar, anterior/próxima, aleatório, repetir e volume, direto do notch; o Mochi dança enquanto toca.
+- 🎧 **Pílula do Yandex Music** *(macOS, build do GitHub; Windows)* — adicione a pílula do Yandex Music em Ajustes → Pílulas ativas: título e artista, uma barra de progresso que você arrasta para avançar, tocar/pausar e anterior/próxima, direto do notch; o Mochi dança enquanto toca. No Mac ela lê o "Tocando agora" do sistema — sem permissão, sem conta, mas sem capa nem volume; no Windows usa os controles de mídia, com a capa e o volume do mixer.
+- 👗 **Vista o Mochi** — clique com o botão direito nele para abrir o guarda-roupa. Ele também se veste para as estações do ano sozinho.
+- ⌨️ **Atalhos de teclado** — abra o chat, vá para um alerta ou um terminal, troque de pílula, silencie, mande o Mochi para a área de trabalho ou abra o guarda-roupa de qualquer lugar; tudo personalizável em Ajustes → Atalhos.
+- 🎭 **Um personagem de verdade** — respiração em repouso, piscadas, olhos numa esfera que seguem o mouse, expressões, 28 sons feitos à mão, uma saudação ao abrir.
+- 🔊 **Seus próprios sons** *(macOS)* — coloque um arquivo com o nome de um dos sons do Mochi (`finish.wav`, `approval.mp3`…) em Ajustes → Geral → Som → **Abrir pasta de sons** para substituí-lo.
+- 🗣️ **« OK Coucou »** *(macOS, build do GitHub)* — fale com o Mochi como se fosse o Jarvis. Diga « OK Coucou » e pergunte: « quanto eu faturei no Stripe hoje? », « troque o GitHub pelo Stripe », « toque um Daft Punk », « quem ganhou o jogo ontem à noite? », « mande um e-mail para o Enzo dizendo que a imagem está pronta ». O Claude é o cérebro (sua própria chave de API da Anthropic, definida em Ajustes → Chat); o reconhecimento de voz roda no seu Mac, e só suas palavras e os dados que o Coucou lê para responder vão para a Anthropic, nunca o áudio. O Mochi escuta, pensa e responde em voz alta; e-mails abrem no notch e só saem quando você clica em Enviar. Ajustes → Voz.
+- 🎙️ **Dite no chat** *(macOS, build do GitHub)* — clique no microfone ao lado do campo do chat e fale em qualquer um dos seus idiomas (o Coucou detecta o que você falou, ou clique com o botão direito no microfone para escolher); o reconhecimento de voz roda no seu Mac quando ele suporta.
+- ↘️ **O notch ou um canto** *(macOS, build do GitHub)* — coloque o Coucou em qualquer canto da tela: arraste o Mochi até lá, ou Ajustes → Geral → Tela → Posição. Um pequeno bloco com o Mochi em repouso; aberto, as outras pílulas ficam num quarto de círculo ao redor dele.
+- 🔎 **Pesquise nos ajustes** — digite na barra lateral da janela do Coucou para encontrar qualquer ajuste *(build do GitHub no macOS, Windows, Linux)*.
+- 🫥 **Invisível quando ocioso** — se esconde quando nada está rodando, dá uma espiada quando você passa o mouse no notch (a borda de cima da tela no Windows e no Linux).
+- 🖥️ **Qualquer Mac, com ou sem notch** — num iMac, num Mac mini ou num MacBook com a tampa fechada num monitor externo, o Mochi fica numa barrinha no topo da tela. Com vários monitores, escolha a tela dele em Ajustes → Geral, ou deixe-o seguir o mouse *(macOS)*.
+- 📱 **Coucou no iPhone** — suas sessões, aprovações e serviços no bolso, com Live Activities, widgets e Siri. Veja [Coucou no iPhone](#coucou-no-iphone).
+- 🤖 **Coucou para Android** — seus agentes, aprovações com sua digital, perguntas, chat e widgets na tela inicial de um celular Android, conectado ao Coucou no Windows ou no Linux pelo seu Wi-Fi. Por [@Rhytam23](https://github.com/Rhytam23). Veja [Coucou para Android](#coucou-para-android).
+- 📅 **Resumo semanal** *(macOS)* — toda segunda-feira de manhã o Coucou mostra um resumo da semana anterior: tempo programando, sessões, arquivos, linhas alteradas, comandos, permissões, agente e projeto principais, dia mais movimentado e sessão mais longa. Compartilhe como uma imagem 1080 × 1920 com o Mochi — nomes de projetos opcionais. Tudo local, sem sincronização.
+- 🌍 **16 idiomas** — English, 简体中文, 繁體中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, Türkçe, ไทย, 한국어, 日本語. Escolha um em Ajustes → Geral → Idioma; chinês tradicional e tailandês estão só no Mac por enquanto. Traduções da comunidade são bem-vindas.
+- 🔒 **Privado por concepção** — sem telemetria, sem conta. As chaves ficam no Keychain do macOS, no Gerenciador de Credenciais do Windows ou no Secret Service do Linux (GNOME Keyring, KWallet). O app só fala com os serviços que você conecta (e, se você concordar, com a API de releases do GitHub para avisar sobre novas versões).
+
+## Coucou no iPhone
+
+O app do Mac faz o trabalho; o app do iPhone mantém você informado quando você se afasta. Ele vai tão fundo no ecossistema Apple quanto uma ferramenta de desenvolvimento pode ir:
 
 <table>
 <tr>
-<td><img src="docs/media/claude-code.png" alt="Claude Code session"></td>
-<td><img src="docs/media/stripe.png" alt="Stripe payments"></td>
+<td colspan="3" align="center"><img src="docs/media/iphone-live-activity.jpg" width="520" alt="O Mochi na Tela Bloqueada, esperando seu OK com Negar e Permitir"></td>
 </tr>
 <tr>
-<td><img src="docs/media/chat.png" alt="Chat with Claude"></td>
-<td><img src="docs/media/dizzy.png" alt="Too many hits"></td>
+<td width="33%"><img src="docs/media/iphone-approval.jpg" alt="Um pedido de permissão no iPhone, Permitir com Face ID"></td>
+<td width="33%"><img src="docs/media/iphone-session.jpg" alt="Uma sessão do Claude Code no iPhone: o prompt, o que ela fez, a resposta do Claude e a próxima instrução"></td>
+<td width="33%"><img src="docs/media/iphone-widgets.jpg" alt="Widgets da Tela de Início com o Mochi de cada agente e serviço"></td>
 </tr>
 </table>
 
-## Versions
+- 🏝️ **Live Activity e Dynamic Island** — bloqueie o Mac enquanto um agente trabalha e o Mochi vai para a Tela Bloqueada e a Dynamic Island do iPhone com o estado do agente, depois volta ao notch quando você desbloqueia. **Permita** ou **Negue** uma permissão direto da Tela Bloqueada, sem abrir o app.
+- 🔔 **Notificações com ações** — Permitir, Revisar ou Negar uma permissão, escolher uma resposta para a pergunta do Claude ou responder a um agente que terminou, direto da notificação.
+- 🔐 **Face ID em cada Permitir** — nada roda no seu Mac sem o seu toque explícito; o Mac só aplica uma decisão feita para o pedido exato que ele está esperando.
+- 💬 **Fale com seus agentes** — acompanhe cada sessão ao vivo (passos, diffs, o último turno), responda perguntas e envie a próxima instrução para o Mac por texto ou voz.
+- 🧩 **Widgets, Central de Controle, Siri e Atalhos** — widgets da Tela de Início e da Tela Bloqueada, um controle na Central de Controle, pergunte à Siri como estão seus agentes ou envie uma instrução ao Claude, na Siri e nos Atalhos.
+- 🔎 **Spotlight e Foco** — encontre turnos antigos no Spotlight; um filtro de Foco mostra só os agentes esperando por você.
+- 📊 **Seus serviços de perto** — GitHub, Vercel, Stripe, Cal.com, n8n, Notion, Resend: o Mac lê as APIs deles com as chaves do Keychain e o iPhone mostra os números e as listas. Ações seguras (rodar o CI de novo, refazer o deploy, fazer merge de um PR, pausar um workflow) protegidas por Face ID; nada que movimente dinheiro ou envie e-mail.
+- 🫧 **Liquid Glass, nativo até o osso** — SwiftUI, abas, transições de zoom, menus de contexto, ações de deslizar, ícones alternativos, Mochi a 120 Hz.
+- 🔒 **Pelo seu próprio iCloud** — as sessões sincronizam pelo seu banco de dados privado do CloudKit; nomes de projetos, comandos e perguntas são criptografados com suas chaves do iCloud. Nenhum servidor do Coucou vê seus projetos, comandos ou chaves. Ative no app do Mac: Ajustes → Geral → iPhone.
 
-macOS releases are published as `v*` tags. See [CHANGELOG.md](CHANGELOG.md) for the full notes of each version.
+**Tenha no seu iPhone em 3 passos:** instale o Coucou no iPhone ([Entre no beta do TestFlight](https://testflight.apple.com/join/3GpeHv2b) — grátis, App Store em breve), ative **Ajustes → Geral → iPhone** no app do Mac (0.1.9 ou posterior) e use a mesma Conta Apple no iCloud nos dois. Guia completo, solução de problemas e como compilar você mesmo: [docs/IPHONE.md](docs/IPHONE.md).
 
-| Version | Date | Highlights |
+> 📱 Quer o Mochi nas *costas* do seu iPhone também? É o [Botan](https://louisraille.fr/botan): a lista de fundadores está aberta.
+
+## Coucou para Android
+
+O **Coucou para Android** leva o Mochi para celulares Android. Foi criado por [Rhytam Biswas (@Rhytam23)](https://github.com/Rhytam23) e fica em [`android/`](android/).
+
+- 🔐 **Aprove pelo celular** — um pedido de permissão aparece sobre qualquer tela, até com o celular bloqueado; **Permitir** exige sua digital ou o bloqueio de tela, **Negar** não. Um comando longo demais para ser mostrado inteiro só pode ser permitido no computador.
+- 🧑‍💻 **Seus agentes num relance** — o agente que precisa de você, os outros abaixo, o uso do plano e seus serviços quando o computador os compartilha.
+- 💬 **Respostas e chat** — responda às perguntas do Claude Code e converse pelas chaves de IA do próprio computador (as chaves nunca saem do computador).
+- 🏝️ **Uma ilha sobre os outros apps** *(opcional)* — uma ilha preta desce do recorte da câmera enquanto um agente trabalha, além de um bloco nas configurações rápidas e uma notificação contínua.
+- 🧩 **Widgets na tela inicial** — nove deles, de um Mochi minúsculo a um cartão grande com uso do plano e botões rápidos. Laranja quando algo espera por você, azul enquanto trabalha, verde quando termina. Somente leitura: um pedido é sempre decidido no app.
+- 🔒 **Local e privado** — o celular fala direto com o seu computador pelo Wi-Fi, pareado com um QR code e um certificado fixado. A conexão com o celular vem **desligada por padrão**, e nada fica escutando até você ligá-la.
+
+**Status:** testado num celular de verdade (Android 13) com o app do Windows. A conexão com o celular está no **Coucou 0.4.0 para Windows e Linux**; iniciar uma sessão do Claude Code pelo celular exige o **Coucou 0.6.0 para Windows ou Linux**. Baixe o APK assinado na [última release do Android](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0). O Android precisa do Coucou no **Windows ou Linux**, ou do Coucou 0.6.0 ou posterior no **Mac** (build do GitHub), Android 11 ou posterior, e os dois na mesma rede Wi-Fi. Guia completo: [`android/README.md`](android/README.md).
+
+<table>
+<tr>
+<td><img src="docs/media/claude-code.png" alt="Sessão do Claude Code"></td>
+<td><img src="docs/media/stripe.png" alt="Pagamentos do Stripe"></td>
+</tr>
+<tr>
+<td><img src="docs/media/chat.png" alt="Chat com o Claude"></td>
+<td><img src="docs/media/dizzy.png" alt="Cutucadas demais"></td>
+</tr>
+</table>
+
+## Versões
+
+As versões do macOS são publicadas com tags `v*`. Veja o [CHANGELOG.md](CHANGELOG.md) para as notas completas de cada versão.
+
+| Versão | Data | Destaques |
 |---------|------|------------|
-| [0.10.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0) | Dec 4, 2026 | Mochi teams with a lead; Mochis on Telegram and WhatsApp; PR Triage; make your own Mochi in 4 steps; community Mochis; Memory keeps your copies and screenshots |
-| [0.9.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1) | Dec 1, 2026 | Every ready-made Mochi in the Cloud but the Memory Gardener: triage, night fixes, CI, dependencies, releases, Ship Log, Prod Watch; changes come back as a draft PR on your click |
-| [0.9.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0) | Dec 1, 2026 | A new first launch with Mochi in the notch; Coucou Cloud, Mochis that review your PRs while your Mac sleeps ($9/month, your Anthropic key); Plans; Settings in one place |
-| [0.8.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.8.0) | Nov 29, 2026 | Ready-made Mochis: nine agents for your repositories (night fixes, PR reviews, CI, triage, prod watch), each in its outfit; nothing is pushed or posted without your click |
-| [0.7.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.7.0) | Nov 29, 2026 | Memory and Mochis: Coucou remembers your Claude sessions and conversations, and small agents work from it (a morning brief, draft replies to your mails) |
-| [0.6.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.2) | Nov 24, 2026 | Mochi's room: a page of the Coucou window where Mochi, your CI weather and your tools are live in a little room, approvals at the door |
-| [0.6.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.1) | Nov 19, 2026 | Mochi light on 120 Hz Macs (60 fps open, 30 folded), Botan founders list, crash fixes for speech permission and Flow on macOS 27 |
-| [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.0) | Nov 12, 2026 | Start a Claude Code session from the notch, drop a file on a session, ⌘⇧2 screenshot copied, approve Antigravity commands, Android phone link, Coucoudoro |
-| [0.5.8](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.8) | Oct 31, 2026 | Fixes by @Ohualtex: approvals and questions stay put, desktop Mochi stays visible, dropped files no longer overwrite each other |
-| [0.5.7](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.7) | Oct 31, 2026 | Mail in the notch: search, filters, reading, automatic sorting with rules and Undo, mail plans from the chat; search the settings; Coucou in a corner of the screen |
-| [0.5.6](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.6) | Oct 30, 2026 | Chat on your own AI subscription (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot), switched on in Settings → Chat; Korean and Japanese |
-| [0.5.5](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.5) | Oct 29, 2026 | Chat on your Claude plan with no API key; each session apart behind its pill, questions side by side; Claude Code on a remote machine |
-| [0.5.4](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.4) | Oct 29, 2026 | Reliability: 25 community fixes — the hook server never gives up, your own hooks stay untouched, no crash without a mic, truer n8n, Stripe and GitHub pills |
-| [0.5.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.3) | Oct 22, 2026 | Mochi turns blue when a new version waits; What's new and your Coucou so far after each update; Buy Mochi a coffee |
-| [0.5.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.2) | Oct 20, 2026 | New version in the notch, one click to install it; German, Turkish, Thai, Traditional Chinese; Homebrew; plan approval from the notch |
-| [0.5.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.1) | Oct 18, 2026 | WhatsApp in one click: Coucou installs and starts the gateway, no Terminal |
-| [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.0) | Oct 18, 2026 | WhatsApp in the notch (experimental), Mochi feels your Mac, a screen capture for Claude, dictation that writes prompts or translates |
-| [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.4.0) | Oct 14, 2026 | Coucou becomes an app: Flow dictation anywhere, Parakeet offline, the Notetaker, a window in the Dock |
-| [0.3.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.3.0) | Oct 11, 2026 | « OK Coucou »: talk to Mochi, powered by Claude — pills, music, your services, web search, emails |
-| [0.2.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.3) | Oct 8, 2026 | Terminal sessions, Spotify, a colour per Mochi, dictation in any language, open on hover, your own sounds |
-| [0.2.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.2) | Oct 8, 2026 | Choose Mochi's screen, Claude Desktop pill, Codex plan usage, full questions, safer settings.json |
-| [0.2.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.1) | Oct 7, 2026 | Hermes Agent support |
-| [0.2.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.0) | Oct 6, 2026 | Copilot CLI, Muse Code, OpenCode and Amp, weekly recap, 10 languages |
-| [0.1.9](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.9) | Oct 6, 2026 | iPhone services with live details and actions, smarter Live Activity |
-| [0.1.8](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.8) | Oct 5, 2026 | Coucou on iPhone: sessions, widgets, approvals with Face ID, Mochi in the Dynamic Island |
-| [0.1.7](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.7) | Oct 4, 2026 | Keyboard shortcuts |
-| [0.1.6](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.6) | Oct 4, 2026 | Mochi on the desktop |
-| [0.1.5](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.5) | Oct 4, 2026 | Wardrobe and seasonal outfits, new launch greeting |
-| [0.1.4](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.4) | Oct 3, 2026 | Live diffs, GitHub pull requests, CI, reviews and contribution grid |
-| [0.1.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.3) | Oct 3, 2026 | Answer Claude's questions from the notch, plan usage, local models, Apple Music |
-| [0.1.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.2) | Oct 2, 2026 | Codex and Cursor support, the permission card stays until you answer |
-| [0.1.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.1) | Oct 2, 2026 | Gemini and OpenAI chat, Linux build, more agents and pills, security hardening |
-| [0.1.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.0) | Sep 27, 2026 | First release: Mochi, Claude Code sessions, chat, file drop, integrations |
+| [0.10.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0) | 4 dez 2026 | Equipes de Mochis com um líder; Mochis no Telegram e no WhatsApp; PR Triage; crie seu próprio Mochi em 4 passos; Mochis da comunidade; a Memória guarda suas cópias e capturas de tela |
+| [0.9.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1) | 1 dez 2026 | Todos os Mochis prontos na nuvem menos o Memory Gardener: triagem, correções noturnas, CI, dependências, releases, Ship Log, Prod Watch; as mudanças voltam como PR em rascunho com o seu clique |
+| [0.9.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0) | 1 dez 2026 | Uma nova primeira abertura com o Mochi no notch; Coucou Cloud, Mochis que revisam seus PRs enquanto o Mac dorme (US$ 9/mês, sua chave da Anthropic); Planos; Ajustes num só lugar |
+| [0.8.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.8.0) | 29 nov 2026 | Mochis prontos: nove agentes para seus repositórios (correções noturnas, revisão de PRs, CI, triagem, monitoramento de produção), cada um com sua roupa; nada é enviado ou publicado sem o seu clique |
+| [0.7.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.7.0) | 29 nov 2026 | Memória e Mochis: o Coucou lembra das suas sessões e conversas com o Claude, e pequenos agentes trabalham a partir disso (um resumo matinal, rascunhos de resposta aos seus e-mails) |
+| [0.6.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.2) | 24 nov 2026 | O quarto do Mochi: uma página da janela do Coucou onde o Mochi, o clima do seu CI e suas ferramentas ficam ao vivo num quartinho, com as aprovações na porta |
+| [0.6.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.1) | 19 nov 2026 | Mochi mais leve em Macs de 120 Hz (60 fps aberto, 30 recolhido), lista de fundadores do Botan, correções de travamento na permissão de fala e no Flow no macOS 27 |
+| [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.6.0) | 12 nov 2026 | Inicie uma sessão do Claude Code pelo notch, solte um arquivo numa sessão, captura ⌘⇧2 copiada, aprove comandos do Antigravity, conexão com celular Android, Coucoudoro |
+| [0.5.8](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.8) | 31 out 2026 | Correções de @Ohualtex: aprovações e perguntas ficam no lugar, o Mochi da área de trabalho continua visível, arquivos soltos não se sobrescrevem mais |
+| [0.5.7](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.7) | 31 out 2026 | E-mail no notch: pesquisa, filtros, leitura, organização automática com regras e Desfazer, planos de e-mail pelo chat; pesquisa nos ajustes; o Coucou num canto da tela |
+| [0.5.6](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.6) | 30 out 2026 | Chat na sua própria assinatura de IA (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot), ativado em Ajustes → Chat; coreano e japonês |
+| [0.5.5](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.5) | 29 out 2026 | Chat no seu plano Claude sem chave de API; cada sessão separada atrás da sua pílula, perguntas lado a lado; Claude Code numa máquina remota |
+| [0.5.4](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.4) | 29 out 2026 | Confiabilidade: 25 correções da comunidade — o servidor de hooks nunca desiste, seus próprios hooks ficam intactos, sem travar sem microfone, pílulas do n8n, Stripe e GitHub mais fiéis |
+| [0.5.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.3) | 22 out 2026 | O Mochi fica azul quando uma nova versão espera; Novidades e o seu Coucou até agora após cada atualização; Pague um café para o Mochi |
+| [0.5.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.2) | 20 out 2026 | Nova versão no notch, um clique para instalar; alemão, turco, tailandês, chinês tradicional; Homebrew; aprovação de planos pelo notch |
+| [0.5.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.1) | 18 out 2026 | WhatsApp num clique: o Coucou instala e inicia o gateway, sem Terminal |
+| [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.5.0) | 18 out 2026 | WhatsApp no notch (experimental), o Mochi sente o seu Mac, uma captura de tela para o Claude, ditado que escreve prompts ou traduz |
+| [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.4.0) | 14 out 2026 | O Coucou vira um app: ditado do Flow em qualquer lugar, Parakeet offline, o Notetaker, uma janela no Dock |
+| [0.3.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.3.0) | 11 out 2026 | « OK Coucou »: fale com o Mochi, com o Claude por trás — pílulas, música, seus serviços, busca na web, e-mails |
+| [0.2.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.3) | 8 out 2026 | Sessões de terminal, Spotify, uma cor por Mochi, ditado em qualquer idioma, abrir ao passar o mouse, seus próprios sons |
+| [0.2.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.2) | 8 out 2026 | Escolha a tela do Mochi, pílula do Claude Desktop, uso do plano Codex, perguntas completas, settings.json mais seguro |
+| [0.2.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.1) | 7 out 2026 | Suporte ao Hermes Agent |
+| [0.2.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.2.0) | 6 out 2026 | Copilot CLI, Muse Code, OpenCode e Amp, resumo semanal, 10 idiomas |
+| [0.1.9](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.9) | 6 out 2026 | Serviços no iPhone com detalhes e ações ao vivo, Live Activity mais esperta |
+| [0.1.8](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.8) | 5 out 2026 | Coucou no iPhone: sessões, widgets, aprovações com Face ID, o Mochi na Dynamic Island |
+| [0.1.7](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.7) | 4 out 2026 | Atalhos de teclado |
+| [0.1.6](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.6) | 4 out 2026 | Mochi na área de trabalho |
+| [0.1.5](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.5) | 4 out 2026 | Guarda-roupa e roupas das estações, nova saudação ao abrir |
+| [0.1.4](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.4) | 3 out 2026 | Diffs ao vivo, pull requests do GitHub, CI, revisões e grade de contribuições |
+| [0.1.3](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.3) | 3 out 2026 | Responda às perguntas do Claude pelo notch, uso do plano, modelos locais, Apple Music |
+| [0.1.2](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.2) | 2 out 2026 | Suporte a Codex e Cursor, o cartão de permissão fica até você responder |
+| [0.1.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.1) | 2 out 2026 | Chat com Gemini e OpenAI, build para Linux, mais agentes e pílulas, reforço de segurança |
+| [0.1.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.1.0) | 27 set 2026 | Primeira versão: Mochi, sessões do Claude Code, chat, soltar arquivos, integrações |
 
-Windows and Linux are released together, under the `windows-v*` and `linux-v*` tags. The newest Windows installer is always at [`windows-latest`](https://github.com/Louis-CFM/coucou/releases/tag/windows-latest), the newest Linux AppImage at [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/tag/linux-latest).
+Windows e Linux são lançados juntos, com as tags `windows-v*` e `linux-v*`. O instalador mais novo do Windows está sempre em [`windows-latest`](https://github.com/Louis-CFM/coucou/releases/tag/windows-latest), e o AppImage mais novo do Linux em [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/tag/linux-latest).
 
-| Windows & Linux | Date | Highlights |
+| Windows e Linux | Data | Destaques |
 |---------|------|------------|
-| 0.8.4 · Linux (Ubuntu 26.04 fixes) | Dec 18, 2026 | No more desktop freeze on NVIDIA (WebKit's DMA-BUF renderer leaked GPU fences), global shortcuts and Flow's hold-to-talk on GNOME Wayland (`fr.louisraille.coucou.desktop` for the portal), brain's npm install from the AppImage, Spotify launched with your own environment |
-| 0.8.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4) | Dec 15, 2026 | The memory no longer spends your Claude limit unasked, Connect for Claude Code on Windows, a readable Graph |
-| 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | Dec 10, 2026 | The Graph shows on every graphics card, Memory's reading depth, Connect for Claude Code fixed |
-| 0.8.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2) | Dec 10, 2026 | Settings › Phone laid out like the Mac's |
-| 0.8.1 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.1) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.1) | Dec 10, 2026 | Memory › Graph, your memory as a galaxy, and Memory › Copies, what you copy kept at hand |
-| 0.8.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.0) | Dec 10, 2026 | The Coucou window laid out like the Mac's, Memory (search everything you did with Claude, Codex, Gemini, ChatGPT…), your memory plugged into every AI, the Mochis and their Cloud, the plans, the Yandex Music pill on Windows |
-| 0.7.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.7.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.7.0) | Dec 4, 2026 | Mochi's room, the Wardrobe with 26 skins, nine new outfits, the island on GNOME, Zed on Hyprland, a pill click opens the agent's window, a window that no longer keeps a CPU core busy |
-| 0.6.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.6.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0) | Nov 21, 2026 | Start a Claude Code session from the island or from your Android phone, drop a file on a session, approve Antigravity and OpenCode, Botan founders list |
-| 0.5.9 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.9) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.9) | Nov 3, 2026 | The island never disappears (Mochi or the time when closed), ✕ to fold it, dictation keeps your language, your own dictation key, silence while you speak |
-| 0.5.8 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.8) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.8) | Oct 31, 2026 | 14 fixes and features by @Ohualtex: permission requests queue, Claude Desktop cards and pill, plan usage in the compact island, Flow pill in a corner |
-| 0.5.7 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.7) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.7) | Oct 31, 2026 | Mail with classic Outlook on Windows: search, filters, automatic sorting, mail plans from the chat; search the settings |
-| 0.5.6 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.6) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.6) | Oct 30, 2026 | Chat on your own AI subscription (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot); Korean and Japanese |
-| 0.5.5 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.5) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.5) | Oct 29, 2026 | No API key? Your own Claude Code answers the chat, Flow's clean-up and the notes of a call, on your Claude plan |
-| 0.5.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.4) | Oct 29, 2026 | Reliability: 25 community fixes — the hook server never gives up, approval cards go when the terminal takes over, a sturdier Flow pill, WhatsApp group names |
-| 0.5.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.3) | Oct 22, 2026 | WhatsApp in the island (experimental): one-click gateway install, your chats and replies |
-| 0.5.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.2) | Oct 22, 2026 | Mochi turns blue when a new version waits, What's new after each update; GitLab and Gitea pills; the weekly recap on Android |
-| 0.5.1 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.1) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.1) | Oct 20, 2026 | New version in the island, one click to install it on Windows; German and Turkish; an optional clock; Linux idle CPU fixed |
-| 0.5.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0) | Oct 15, 2026 | Catches up with the Mac: the Coucou window, Flow dictation with Parakeet offline (X11 and Wayland), the Notetaker, « OK Coucou » |
-| 0.4.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.4.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.4.0) | Oct 11, 2026 | Your Android phone: the link for Coucou for Android, by @Rhytam23 — approvals with your fingerprint, answers, chat, off by default |
-| 0.3.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.3.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.3.0) | Oct 9, 2026 | Linux catches up: Spotify with Mochi dancing, global shortcuts on Wayland, Open terminal brings the terminal back; open on hover, your own sounds, a colour per Mochi |
-| 0.2.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.2.0) | Oct 8, 2026 | Catches up with the Mac: nine agents with approvals, chat with any AI, plan usage, GitHub, wardrobe, 10 languages |
-| 0.1.1 · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.1.1) | Oct 1, 2026 | First Linux build (beta) |
+| 0.8.4 · Linux (correções para Ubuntu 26.04) | 18 dez 2026 | Tamanho da ilha (5 tamanhos ou uma alça para arrastar), transparência e posição, uma pílula do Flow que pode ser movida, sem bloco preto na abertura, sem mais congelar a área de trabalho com NVIDIA (o renderizador DMA-BUF do WebKit vazava fences da GPU), atalhos globais e o segurar-para-falar do Flow no GNOME Wayland (`fr.louisraille.coucou.desktop` para o portal), o npm install do brain a partir do AppImage, Spotify aberto com o seu próprio ambiente |
+| 0.8.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4) | 15 dez 2026 | A memória não gasta mais seu limite do Claude sem pedir, Conectar o Claude Code no Windows, um Grafo legível |
+| 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | 10 dez 2026 | O Grafo aparece em qualquer placa de vídeo, profundidade de leitura da Memória, Conectar o Claude Code corrigido |
+| 0.8.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2) | 10 dez 2026 | Ajustes › Celular organizado como no Mac |
+| 0.8.1 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.1) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.1) | 10 dez 2026 | Memória › Grafo, sua memória como uma galáxia, e Memória › Cópias, o que você copia sempre à mão |
+| 0.8.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.0) | 10 dez 2026 | A janela do Coucou organizada como no Mac, Memória (pesquise tudo o que você fez com Claude, Codex, Gemini, ChatGPT…), sua memória conectada a todas as IAs, os Mochis e sua nuvem, os planos, a pílula do Yandex Music no Windows |
+| 0.7.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.7.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.7.0) | 4 dez 2026 | O quarto do Mochi, o Guarda-roupa com 26 skins, nove roupas novas, a ilha no GNOME, Zed no Hyprland, um clique na pílula abre a janela do agente, uma janela que não ocupa mais um núcleo da CPU |
+| 0.6.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.6.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0) | 21 nov 2026 | Inicie uma sessão do Claude Code pela ilha ou pelo celular Android, solte um arquivo numa sessão, aprove Antigravity e OpenCode, lista de fundadores do Botan |
+| 0.5.9 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.9) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.9) | 3 nov 2026 | A ilha nunca some (o Mochi ou a hora quando fechada), ✕ para recolhê-la, o ditado mantém seu idioma, sua própria tecla de ditado, silêncio enquanto você fala |
+| 0.5.8 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.8) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.8) | 31 out 2026 | 14 correções e recursos de @Ohualtex: fila de pedidos de permissão, cartões e pílula do Claude Desktop, uso do plano na ilha compacta, pílula do Flow num canto |
+| 0.5.7 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.7) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.7) | 31 out 2026 | E-mail com o Outlook clássico no Windows: pesquisa, filtros, organização automática, planos de e-mail pelo chat; pesquisa nos ajustes |
+| 0.5.6 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.6) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.6) | 30 out 2026 | Chat na sua própria assinatura de IA (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot); coreano e japonês |
+| 0.5.5 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.5) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.5) | 29 out 2026 | Sem chave de API? Seu próprio Claude Code responde o chat, a revisão do Flow e as notas de uma chamada, no seu plano Claude |
+| 0.5.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.4) | 29 out 2026 | Confiabilidade: 25 correções da comunidade — o servidor de hooks nunca desiste, os cartões de aprovação somem quando o terminal assume, uma pílula do Flow mais robusta, nomes de grupos do WhatsApp |
+| 0.5.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.3) | 22 out 2026 | WhatsApp na ilha (experimental): instalação do gateway num clique, suas conversas e respostas |
+| 0.5.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.2) | 22 out 2026 | O Mochi fica azul quando uma nova versão espera, Novidades após cada atualização; pílulas do GitLab e do Gitea; o resumo semanal no Android |
+| 0.5.1 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.1) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.1) | 20 out 2026 | Nova versão na ilha, um clique para instalar no Windows; alemão e turco; um relógio opcional; uso de CPU ocioso no Linux corrigido |
+| 0.5.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0) | 15 out 2026 | Alcança o Mac: a janela do Coucou, ditado do Flow com Parakeet offline (X11 e Wayland), o Notetaker, « OK Coucou » |
+| 0.4.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.4.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.4.0) | 11 out 2026 | Seu celular Android: a conexão para o Coucou para Android, por @Rhytam23 — aprovações com sua digital, respostas, chat, desligado por padrão |
+| 0.3.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.3.0) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.3.0) | 9 out 2026 | O Linux alcança: Spotify com o Mochi dançando, atalhos globais no Wayland, Abrir terminal traz o terminal de volta; abrir ao passar o mouse, seus próprios sons, uma cor por Mochi |
+| 0.2.0 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.2.0) | 8 out 2026 | Alcança o Mac: nove agentes com aprovações, chat com qualquer IA, uso do plano, GitHub, guarda-roupa, 10 idiomas |
+| 0.1.1 · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.1.1) | 1 out 2026 | Primeiro build para Linux (beta) |
 
-Coucou for Android, by [@Rhytam23](https://github.com/Rhytam23), is released under the `android-v*` tags.
+O Coucou para Android, por [@Rhytam23](https://github.com/Rhytam23), é lançado com as tags `android-v*`.
 
-| Android | Date | Highlights |
+| Android | Data | Destaques |
 |---------|------|------------|
-| [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) | Nov 21, 2026 | Start a Claude Code session on your Windows or Linux computer from the phone (off by default, standard permission mode), spoken alerts when an agent needs you or finishes |
-| [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.5.0) | Nov 13, 2026 | Swipe the island up to put it away, nothing lost with the swipe (quiet notifications), hide the island in Do Not Disturb, six more languages (16 translations), a steadier relay link for testers |
-| [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.4.0) | Nov 3, 2026 | Works with a Mac as well as with Windows and Linux; the island sits in the middle again at a lower screen resolution |
-| [0.3.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.3.0) | Oct 22, 2026 | A light theme and your phone's colours, nine more languages (Arabic right to left), quick actions, a Team widget, Share to Coucou, the weekly recap, a per-agent mute |
-| [0.2.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.2.0) | Oct 13, 2026 | Nine home-screen widgets: Mochi, your agents, plan usage and quick buttons, coloured by state |
-| [0.1.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.1.0) | Oct 11, 2026 | First release: your agents, approvals with your fingerprint, answers and chat, linked to Windows or Linux |
+| [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) | 21 nov 2026 | Inicie uma sessão do Claude Code no seu computador Windows ou Linux pelo celular (desligado por padrão, modo de permissão padrão), alertas falados quando um agente precisa de você ou termina |
+| [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.5.0) | 13 nov 2026 | Deslize a ilha para cima para guardá-la, nada se perde com o deslize (notificações silenciosas), esconda a ilha no Não Perturbe, mais seis idiomas (16 traduções), uma conexão via relay mais estável para testadores |
+| [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.4.0) | 3 nov 2026 | Funciona com um Mac, assim como com Windows e Linux; a ilha volta ao centro numa resolução de tela menor |
+| [0.3.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.3.0) | 22 out 2026 | Um tema claro e as cores do seu celular, mais nove idiomas (árabe da direita para a esquerda), ações rápidas, um widget de Equipe, Compartilhar com o Coucou, o resumo semanal, silenciar por agente |
+| [0.2.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.2.0) | 13 out 2026 | Nove widgets na tela inicial: o Mochi, seus agentes, uso do plano e botões rápidos, coloridos pelo estado |
+| [0.1.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.1.0) | 11 out 2026 | Primeira versão: seus agentes, aprovações com sua digital, respostas e chat, conectado ao Windows ou ao Linux |
 
-## Demo mode
+## Modo demonstração
 
-No API key, no Claude Code, no setup — open **Settings → General → Demo**, click **Try demo mode**, and Coucou walks through a scripted session: a Claude Code session with live steps and a diff you can read, a permission request, an AskUserQuestion, a parallel Codex session, the GitHub, Stripe, Vercel and other integration pills loaded with sample data, the chat with a streamed response, the weekly recap with a share image you can actually save.
+Sem chave de API, sem Claude Code, sem configuração — abra **Ajustes → Geral → Demonstração**, clique em **Experimentar o modo demonstração** e o Coucou percorre uma sessão roteirizada: uma sessão do Claude Code com passos ao vivo e um diff que você pode ler, um pedido de permissão, um AskUserQuestion, uma sessão paralela do Codex, as pílulas do GitHub, Stripe, Vercel e outras integrações com dados de exemplo, o chat com uma resposta em streaming, o resumo semanal com uma imagem de compartilhamento que você pode salvar de verdade.
 
-Nothing is written to disk during the demo — no Keychain entries, no hook files, no recap history. Your real sessions and keys are saved and restored exactly as they were when you stop.
+Nada é gravado em disco durante a demonstração — nenhuma entrada no Keychain, nenhum arquivo de hook, nenhum histórico de resumos. Suas sessões e chaves reais são guardadas e restauradas exatamente como estavam quando você para.
 
-## Install
+## Instalação
 
 ### App Store
 
-Coucou is coming to the **Mac App Store** and the **iPhone App Store**: one click to install, automatic updates, and the iPhone app pairs with your Mac through your iCloud account, with nothing to configure. The links will be here as soon as Apple publishes them.
+O Coucou está chegando à **Mac App Store** e à **App Store do iPhone**: um clique para instalar, atualizações automáticas, e o app do iPhone se pareia com o Mac pela sua conta do iCloud, sem nada para configurar. Os links estarão aqui assim que a Apple os publicar.
 
-The App Store build of the Mac app runs in Apple's sandbox, so some features stay in the GitHub build: agents other than Claude Code, Cursor and Claude Desktop (Codex, Gemini CLI, Antigravity, Copilot CLI…), Claude and Codex plan usage, the chat through your AI subscription, the Coucou window (Flow dictation, the Notetaker, settings search), « OK Coucou », Mail, WhatsApp, Apple Music, Spotify, Yandex Music, the Portfolio pill, screen capture, attaching the front window to the chat, and updates from inside the app (the App Store updates it).
+O build da App Store do app do Mac roda na sandbox da Apple, então alguns recursos ficam no build do GitHub: agentes além do Claude Code, Cursor e Claude Desktop (Codex, Gemini CLI, Antigravity, Copilot CLI…), uso dos planos Claude e Codex, o chat pela sua assinatura de IA, a janela do Coucou (ditado do Flow, o Notetaker, a pesquisa nos ajustes), « OK Coucou », E-mail, WhatsApp, Apple Music, Spotify, Yandex Music, a pílula de Portfólio, captura de tela, anexar a janela da frente ao chat, e atualizações de dentro do app (a App Store o atualiza).
 
 ### iPhone
 
-1. **Install Coucou on your iPhone** (iOS 18 or later): install [TestFlight](https://apps.apple.com/app/testflight/id899247664) from the App Store, then [Join the TestFlight beta](https://testflight.apple.com/join/3GpeHv2b). The beta is free; Apple limits it to 10,000 testers. The App Store version is coming soon.
-   *Apple is reviewing the beta: it opens within a day or two — if the link isn't accepting testers yet, check back soon.*
-2. **On your Mac**, with Coucou 0.1.9 or later: **Settings… → General → iPhone**, turn on **Show my agent sessions on my iPhone**, and **Move Mochi to my iPhone's Dynamic Island when my Mac is locked** for the Lock Screen.
-3. **Same Apple Account** in iCloud on the Mac and the iPhone. That's the whole link: no account, no pairing code.
-4. Open Coucou on the iPhone, allow notifications, and start a Claude Code session on the Mac.
+1. **Instale o Coucou no iPhone** (iOS 18 ou posterior): instale o [TestFlight](https://apps.apple.com/app/testflight/id899247664) pela App Store, depois [Entre no beta do TestFlight](https://testflight.apple.com/join/3GpeHv2b). O beta é grátis; a Apple o limita a 10.000 testadores. A versão da App Store chega em breve.
+   *A Apple está revisando o beta: ele abre em um ou dois dias — se o link ainda não estiver aceitando testadores, volte em breve.*
+2. **No Mac**, com o Coucou 0.1.9 ou posterior: **Ajustes… → Geral → iPhone**, ative **Mostrar minhas sessões de agentes no meu iPhone** e **Mover o Mochi para a Dynamic Island do iPhone quando o Mac estiver bloqueado** para a Tela Bloqueada.
+3. **A mesma Conta Apple** no iCloud no Mac e no iPhone. Essa é toda a conexão: sem conta, sem código de pareamento.
+4. Abra o Coucou no iPhone, permita as notificações e inicie uma sessão do Claude Code no Mac.
 
-Everything else, troubleshooting included, is in [docs/IPHONE.md](docs/IPHONE.md).
+Todo o resto, incluindo a solução de problemas, está em [docs/IPHONE.md](docs/IPHONE.md).
 
 ### Android
 
-1. **Download** `Coucou-Android-0.6.0.apk` from the [release page](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) on your phone (Android 11 or later) and open it. Android asks once to allow installs from your browser or file manager. You can also [build it from source](#build-from-source).
-2. **On your computer**, install Coucou **0.4.0 or later** for [Windows](#windows) or [Linux](#linux): **Settings → Android phone**, turn on **Phone link**. If Windows asks about the firewall, allow Coucou on private networks.
-3. **Show pairing code** and scan it with the app. The phone and the computer must be on the same Wi-Fi.
+1. **Baixe** o `Coucou-Android-0.6.0.apk` da [página da release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) no seu celular (Android 11 ou posterior) e abra-o. O Android pede uma vez para permitir instalações pelo navegador ou pelo gerenciador de arquivos. Você também pode [compilar a partir do código-fonte](#compilar-a-partir-do-código-fonte).
+2. **No computador**, instale o Coucou **0.4.0 ou posterior** para [Windows](#windows) ou [Linux](#linux): **Ajustes → Celular Android**, ative **Conexão com o celular**. Se o Windows perguntar sobre o firewall, permita o Coucou em redes privadas.
+3. **Mostrar código de pareamento** e escaneie-o com o app. O celular e o computador precisam estar na mesma rede Wi-Fi.
 
-Everything else, troubleshooting included, is in [`android/README.md`](android/README.md).
+Todo o resto, incluindo a solução de problemas, está em [`android/README.md`](android/README.md).
 
 ### Homebrew (macOS)
 
@@ -299,77 +299,86 @@ brew tap louis-cfm/coucou https://github.com/Louis-CFM/coucou
 brew install --cask coucou
 ```
 
-It installs the same signed and notarized GitHub build as the download below. Coucou then updates itself from the notch; `brew upgrade --cask --greedy coucou` works too.
+Ele instala o mesmo build do GitHub, assinado e notarizado, do download abaixo. Depois o Coucou se atualiza sozinho pelo notch; `brew upgrade --cask --greedy coucou` também funciona.
 
-### Download for macOS
+### Download para macOS
 
-1. Grab the latest `Coucou.zip` from [Releases](https://github.com/Louis-CFM/coucou/releases).
-2. Unzip and move **Coucou.app** to `/Applications`.
-3. Launch it, and click **Open** when macOS asks you to confirm. Updating from 0.1.0? macOS may ask you, once for each key you saved, to let Coucou use it: enter your Mac password and click **Always Allow**.
+1. Baixe o `Coucou.zip` mais recente em [Releases](https://github.com/Louis-CFM/coucou/releases).
+2. Descompacte e mova o **Coucou.app** para `/Applications`.
+3. Abra-o e clique em **Abrir** quando o macOS pedir confirmação. Atualizando a partir da 0.1.0? O macOS pode pedir, uma vez para cada chave que você salvou, que o Coucou possa usá-la: digite a senha do Mac e clique em **Sempre Permitir**.
 
 ### Windows
 
-Download **[Coucou-Windows.msi](https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi)** or **[Coucou-Windows-setup.exe](https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe)** (Windows 10/11, always the newest version) and run it. You can also [build it from source](#build-from-source).
+Baixe o **[Coucou-Windows.msi](https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi)** ou o **[Coucou-Windows-setup.exe](https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe)** (Windows 10/11, sempre a versão mais nova) e execute-o. Você também pode [compilar a partir do código-fonte](#compilar-a-partir-do-código-fonte).
 
-**Windows will show a warning the first time — that's expected.** The installer isn't code-signed yet, so SmartScreen doesn't know the publisher:
+**O Windows vai mostrar um aviso na primeira vez — isso é esperado.** O instalador ainda não tem assinatura de código, então o SmartScreen não conhece o editor:
 
-1. A **"Windows protected your PC"** screen appears, with *Publisher: Unknown publisher*.
-2. Click **More info** (*Informations complémentaires* in French). This reveals a **Run anyway** button.
-3. Click **Run anyway** (*Exécuter quand même*). The installer starts normally.
+1. Aparece uma tela **"O Windows protegeu o computador"**, com *Editor: Editor desconhecido*.
+2. Clique em **Mais informações**. Isso mostra um botão **Executar assim mesmo**.
+3. Clique em **Executar assim mesmo**. O instalador começa normalmente.
 
-This is only because the app isn't signed with a paid certificate yet. Coucou is open source, and Microsoft Defender scans the installer as clean.
+Isso acontece só porque o app ainda não é assinado com um certificado pago. O Coucou é open source, e o Microsoft Defender verifica o instalador como limpo.
 
-**Windows and Linux 0.8.1** add the memory **Graph** (a galaxy around you) and **Copies**. **Windows and Linux 0.8.0** lay the Coucou window out like the Mac's and bring **Memory** (search everything you did with Claude Code, Codex, Gemini, ChatGPT and the others, plugged back into each of them from Memory › Sources), **the Mochis** with their Cloud, and **Plans**; Coucou installs coucou-brain for you. **Windows and Linux 0.7.0** bring Mochi's room, the Wardrobe (26 skins, and your own), nine new outfits, the island under GNOME's top panel, Zed on Hyprland, and a window that no longer keeps a CPU core busy. **0.6.0** start a Claude Code session from the island (pick a project, say what to do) or from [Coucou for Android](#coucou-for-android) 0.6.0, drop a file on a session to put its path in the prompt, and approve Antigravity and OpenCode from the island. **0.5.9** keep a small island at the top of the screen once it is closed (Mochi, the time or your Claude usage in it), fold it with ✕, keep your language when you dictate, take any dictation key you like and, on Windows, quiet the other apps while you speak. **0.5.8** bring 14 fixes and features by @Ohualtex: permission requests wait their turn, Claude Desktop cards on Windows and its pill on Linux, plan usage in the compact island. **0.5.7** bring **Mail** to Windows with classic Outlook (search, automatic sorting, mail plans from the chat) and a search field for the settings. **0.5.6** chat on your own AI subscription (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot) and speak Korean and Japanese. **0.5.5** answer on your Claude plan through Claude Code when no API key is saved. **0.5.4** bring 25 reliability fixes from the community. **0.5.3** bring **WhatsApp** to the island (experimental), with the gateway installed in one click. **0.5.2** turn Mochi blue when a new version waits and show what it brings after the update; they add **GitLab and Gitea** pills. **0.5.1** tell you when a new version is out (once you agree) and, on Windows, install it in one click; they also speak German and Turkish. **0.5.0** caught up with the Mac: Coucou is now an app with its own window in the taskbar, **Flow dictation** anywhere (hold right Ctrl, speak, let go) with Parakeet running offline on your computer, the **Notetaker** for your calls, and **« OK Coucou »** to talk to Mochi, powered by Claude with your key. On Linux, dictation works on X11 and Wayland. 0.4.0 paired with [Coucou for Android](#coucou-for-android): approve, answer and chat from your Android phone (Settings → Android phone, off by default). 0.3.0 added open on hover, your own sounds, a colour of your own for each Mochi and the Mochi-to-desktop shortcut; on Linux, the Spotify pill with Mochi dancing to it, global shortcuts on Wayland and "Open terminal" that brings the terminal forward. 0.2.0 caught up with the Mac: Codex, Copilot CLI, Muse Code and six more agents with approvals from the island, answers to Claude's questions, live diffs, GitHub pull requests and CI, plan usage, local models, the wardrobe, Mochi on the desktop, keyboard shortcuts, the weekly recap and 10 languages. See the [changelog](CHANGELOG.md).
+O **Windows e Linux 0.8.1** adicionam o **Grafo** da memória (uma galáxia ao seu redor) e as **Cópias**. O **Windows e Linux 0.8.0** organizam a janela do Coucou como no Mac e trazem a **Memória** (pesquise tudo o que você fez com Claude Code, Codex, Gemini, ChatGPT e os outros, conectada de volta a cada um deles em Memória › Fontes), **os Mochis** com sua nuvem, e os **Planos**; o Coucou instala o coucou-brain para você. O **Windows e Linux 0.7.0** trazem o quarto do Mochi, o Guarda-roupa (26 skins, e as suas próprias), nove roupas novas, a ilha sob o painel superior do GNOME, Zed no Hyprland e uma janela que não ocupa mais um núcleo da CPU. A **0.6.0** inicia uma sessão do Claude Code pela ilha (escolha um projeto, diga o que fazer) ou pelo [Coucou para Android](#coucou-para-android) 0.6.0, solta um arquivo numa sessão para pôr seu caminho no prompt, e aprova Antigravity e OpenCode pela ilha. A **0.5.9** mantém uma pequena ilha no topo da tela depois de fechada (com o Mochi, a hora ou o seu uso do Claude), recolhe-a com ✕, mantém seu idioma ao ditar, aceita qualquer tecla de ditado e, no Windows, silencia os outros apps enquanto você fala. A **0.5.8** traz 14 correções e recursos de @Ohualtex: os pedidos de permissão esperam sua vez, cartões do Claude Desktop no Windows e sua pílula no Linux, uso do plano na ilha compacta. A **0.5.7** traz o **E-mail** para o Windows com o Outlook clássico (pesquisa, organização automática, planos de e-mail pelo chat) e um campo de pesquisa nos ajustes. A **0.5.6** conversa na sua própria assinatura de IA (Claude Code, Antigravity, Gemini CLI, Codex, Cursor, Copilot) e fala coreano e japonês. A **0.5.5** responde no seu plano Claude via Claude Code quando não há chave de API salva. A **0.5.4** traz 25 correções de confiabilidade da comunidade. A **0.5.3** traz o **WhatsApp** para a ilha (experimental), com o gateway instalado num clique. A **0.5.2** deixa o Mochi azul quando uma nova versão espera e mostra o que ela traz após a atualização; adiciona as pílulas do **GitLab e do Gitea**. A **0.5.1** avisa quando sai uma nova versão (se você concordar) e, no Windows, a instala num clique; também fala alemão e turco. A **0.5.0** alcançou o Mac: o Coucou agora é um app com sua própria janela na barra de tarefas, **ditado do Flow** em qualquer lugar (segure o Ctrl direito, fale, solte) com o Parakeet rodando offline no seu computador, o **Notetaker** para suas chamadas, e o **« OK Coucou »** para falar com o Mochi, com o Claude e a sua chave por trás. No Linux, o ditado funciona no X11 e no Wayland. A 0.4.0 pareou com o [Coucou para Android](#coucou-para-android): aprove, responda e converse pelo seu celular Android (Ajustes → Celular Android, desligado por padrão). A 0.3.0 adicionou abrir ao passar o mouse, seus próprios sons, uma cor sua para cada Mochi e o atalho para mandar o Mochi para a área de trabalho; no Linux, a pílula do Spotify com o Mochi dançando, atalhos globais no Wayland e "Abrir terminal" que traz o terminal para a frente. A 0.2.0 alcançou o Mac: Codex, Copilot CLI, Muse Code e mais seis agentes com aprovações pela ilha, respostas às perguntas do Claude, diffs ao vivo, pull requests e CI do GitHub, uso do plano, modelos locais, o guarda-roupa, o Mochi na área de trabalho, atalhos de teclado, o resumo semanal e 10 idiomas. Veja o [changelog](CHANGELOG.md).
 
-There is no notch on a PC, so the island slides out of the top edge of the screen
-instead of hiding inside one. See [`windows/README.md`](windows/README.md) for the
-rest of the differences.
+Um PC não tem notch, então a ilha desliza da borda de cima da tela
+em vez de se esconder dentro dele. Veja [`windows/README.md`](windows/README.md) para
+as demais diferenças.
 
-**New versions.** Once you agree (the island asks once, or Settings → General → Updates), Coucou for Windows and Linux tells you when a new version is out; on Windows, **Update now** downloads the installer you used, checks its SHA-256 against the one GitHub publishes and installs it in one click. See [`windows/README.md`](windows/README.md#new-versions).
+**Novas versões.** Se você concordar (a ilha pergunta uma vez, ou Ajustes → Geral → Atualizações), o Coucou para Windows e Linux avisa quando sai uma nova versão; no Windows, **Atualizar agora** baixa o instalador que você usou, confere o SHA-256 com o que o GitHub publica e o instala num clique. Veja [`windows/README.md`](windows/README.md#new-versions).
 
 ### Linux
 
-**Coucou for Linux 0.6.0** is out (x86_64): [AppImage](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.AppImage) · [.deb](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-amd64.deb) · [.rpm](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.rpm) · [all files and checksums](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0). The newest AppImage is always at [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/download/linux-latest/Coucou-Linux-x86_64.AppImage).
+O **Coucou para Linux 0.6.0** saiu (x86_64): [AppImage](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.AppImage) · [.deb](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-amd64.deb) · [.rpm](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.rpm) · [todos os arquivos e checksums](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0). O AppImage mais novo está sempre em [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/download/linux-latest/Coucou-Linux-x86_64.AppImage).
 
-- **AppImage** (any distribution): `chmod +x Coucou-Linux-*.AppImage`, then run it.
+- **AppImage** (qualquer distribuição): `chmod +x Coucou-Linux-*.AppImage`, depois execute-o.
 - **Debian / Ubuntu**: `sudo apt install ./Coucou-Linux-*.deb`
 - **Fedora / openSUSE**: `sudo dnf install ./Coucou-Linux-*.rpm`
 
-**Ubuntu 26.04 / GNOME on Wayland** — build the .deb yourself from `windows/`
-(`npm install`, then `npm run tauri build -- --bundles deb`; the package lands in
-`windows/target/release/bundle/deb/`) and install it with
-`sudo apt install ./coucou-linux-0.8.4_amd64.deb`. On first launch GNOME shows
-its own window to confirm Coucou's global shortcuts (and Flow's hold-to-talk
-key): accept it. You change those keys later in **Settings → Keyboard → View and
-Customize Shortcuts → Applications → Coucou**. If you refused once, start Coucou
-again and it asks again. The portal only knows Coucou through
-`/usr/share/applications/fr.louisraille.coucou.desktop`: an older .deb that
-installed only `Coucou.desktop` couldn't register any shortcut.
+**Ubuntu 26.04 / GNOME no Wayland** — compile o .deb você mesmo a partir de `windows/`
+(`npm install`, depois `npm run tauri build -- --bundles deb`; o pacote fica em
+`windows/target/release/bundle/deb/`) e instale com
+`sudo apt install ./coucou-linux-0.8.4_amd64.deb`. Na primeira abertura o GNOME mostra
+sua própria janela para confirmar os atalhos globais do Coucou (e a tecla de
+segurar-para-falar do Flow): aceite. Depois você muda essas teclas em **Configurações → Teclado → Ver e
+personalizar atalhos → Aplicativos → Coucou**. Se você recusou uma vez, abra o Coucou
+de novo e ele pergunta outra vez. O portal só conhece o Coucou por
+`/usr/share/applications/fr.louisraille.coucou.desktop`: um .deb antigo que
+instalava só `Coucou.desktop` não conseguia registrar nenhum atalho.
 
-**NVIDIA** — with NVIDIA's driver, Coucou turns off WebKitGTK's DMA-BUF renderer
-(`WEBKIT_DISABLE_DMABUF_RENDERER=1`): it leaked a GPU fence descriptor on every
-frame until the session froze. To try the GPU renderer anyway, start Coucou with
+**Tamanho e transparência da ilha** — Ajustes → Geral → **Tamanho da ilha** (75 %
+a 200 %) e **Transparência da ilha** (0 % a 40 %). A ilha aberta também tem uma
+alça no canto inferior direito: arraste-a para redimensionar tudo na ilha
+junto, clique duas vezes para voltar a 100 %. Arraste os pontinhos no
+canto inferior esquerdo para mover a ilha para qualquer lugar da tela; clique duas vezes
+neles para devolvê-la ao topo central. **A pílula do Flow** na parte de baixo
+da tela pode ser arrastada para qualquer lugar; um clique duplo a devolve
+à borda.
+
+**NVIDIA** — com o driver da NVIDIA, o Coucou desliga o renderizador DMA-BUF do WebKitGTK
+(`WEBKIT_DISABLE_DMABUF_RENDERER=1`): ele vazava um descritor de fence da GPU a cada
+quadro até a sessão congelar. Para testar o renderizador por GPU mesmo assim, abra o Coucou com
 `WEBKIT_DISABLE_DMABUF_RENDERER=0 coucou`.
 
-Check a download with `sha256sum -c SHA256SUMS --ignore-missing`. On Arch Linux, build it with the [PKGBUILD](linux/arch/PKGBUILD); on NixOS, use the [flake](#nixos).
+Confira um download com `sha256sum -c SHA256SUMS --ignore-missing`. No Arch Linux, compile com o [PKGBUILD](linux/arch/PKGBUILD); no NixOS, use o [flake](#nixos).
 
-The island sits on the top edge on compositors with layer-shell — COSMIC, KDE
-Plasma, Hyprland, Sway and other wlroots compositors. GNOME has no layer-shell,
-so there it runs through XWayland as a dock window at the top of the screen. See [`windows/README.md`](windows/README.md#linux).
+A ilha fica na borda de cima em compositores com layer-shell — COSMIC, KDE
+Plasma, Hyprland, Sway e outros compositores wlroots. O GNOME não tem layer-shell,
+então lá ele roda pelo XWayland como uma janela do tipo dock no topo da tela. Veja [`windows/README.md`](windows/README.md#linux).
 
 ### NixOS
 
-Coucou has a Nix flake for `x86_64-linux` and `aarch64-linux`. It builds Coucou from source on your machine, so the first build takes a while (about 20 minutes on a laptop, mostly Rust).
+O Coucou tem um flake Nix para `x86_64-linux` e `aarch64-linux`. Ele compila o Coucou a partir do código-fonte na sua máquina, então o primeiro build demora (cerca de 20 minutos num notebook, a maior parte Rust).
 
-**Try it** without installing anything:
+**Experimente** sem instalar nada:
 
 ```bash
 nix run github:Louis-CFM/coucou
 ```
 
-Flakes not turned on yet? Add `--extra-experimental-features 'nix-command flakes'` after `nix`.
+Flakes ainda não ativados? Adicione `--extra-experimental-features 'nix-command flakes'` depois de `nix`.
 
-**Install it** in three lines. In your system's `flake.nix`, add the input and its module:
+**Instale** em três linhas. No `flake.nix` do seu sistema, adicione o input e o seu módulo:
 
 ```nix
 {
@@ -389,18 +398,18 @@ Flakes not turned on yet? Add `--extra-experimental-features 'nix-command flakes
 }
 ```
 
-Then in `configuration.nix`:
+Depois, no `configuration.nix`:
 
 ```nix
 programs.coucou.enable = true;
-programs.coucou.desktopShortcut = true;   # optional: a launcher on your desktop
+programs.coucou.desktopShortcut = true;   # opcional: um lançador na sua área de trabalho
 ```
 
-and `sudo nixos-rebuild switch`. Coucou shows up in your applications menu; with `desktopShortcut`, its launcher lands in your desktop folder (`~/Desktop`, `~/Bureau`…) at your next login. No unfree setting is needed: the module uses the flake's own package. To build it against your own nixpkgs rather than the one pinned in Coucou's `flake.lock`, add `coucou.inputs.nixpkgs.follows = "nixpkgs";` (the flake is tested with nixos-unstable).
+e `sudo nixos-rebuild switch`. O Coucou aparece no menu de aplicativos; com `desktopShortcut`, o lançador vai para a pasta da sua área de trabalho (`~/Desktop`, `~/Área de Trabalho`…) no próximo login. Não é preciso nenhum ajuste de software não livre: o módulo usa o próprio pacote do flake. Para compilar com o seu próprio nixpkgs em vez do fixado no `flake.lock` do Coucou, adicione `coucou.inputs.nixpkgs.follows = "nixpkgs";` (o flake é testado com o nixos-unstable).
 
-Without the module, the package is `coucou.packages.${pkgs.stdenv.hostPlatform.system}.default`, for `environment.systemPackages` or Home Manager's `home.packages`.
+Sem o módulo, o pacote é `coucou.packages.${pkgs.stdenv.hostPlatform.system}.default`, para `environment.systemPackages` ou o `home.packages` do Home Manager.
 
-**Or through the overlay**, as `pkgs.coucou`. Your nixpkgs then has to allow it (see *License* below):
+**Ou pelo overlay**, como `pkgs.coucou`. Seu nixpkgs então precisa permiti-lo (veja *Licença* abaixo):
 
 ```nix
 nixpkgs.overlays = [ coucou.overlays.default ];
@@ -408,40 +417,40 @@ nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "co
 environment.systemPackages = [ pkgs.coucou ];
 ```
 
-**Update** with `nix flake update coucou`, then rebuild. The input follows `main`; to stay on releases, point it at a tag instead, like `github:Louis-CFM/coucou/linux-v0.6.0` (from the first release that has the flake). Coucou's own update card only links to the release page on Linux, so it never touches your system.
+**Atualize** com `nix flake update coucou` e recompile. O input segue o `main`; para ficar nas releases, aponte-o para uma tag, como `github:Louis-CFM/coucou/linux-v0.6.0` (a partir da primeira release que tem o flake). No Linux, o cartão de atualização do próprio Coucou só leva à página da release, então ele nunca mexe no seu sistema.
 
-**Good to know**
+**Bom saber**
 
-- **License.** The package is marked unfree: the code is MIT, but the name, Mochi, the icon and the sounds are not (see [LICENSE-ASSETS.md](LICENSE-ASSETS.md)). Building it for yourself is allowed, which is what the flake does; it also keeps Coucou off public binary caches. The flake's module and `packages` allow it on their own; with the overlay, your config decides.
-- **Claude Code hooks** work as on any Linux. Coucou copies its relay to `~/.local/share/coucou/bin/` at each launch, so the hooks in `~/.claude/settings.json` keep working across updates and garbage collections. **Start at login** and the shortcut commands in Settings use `coucou` from your `PATH`, for the same reason.
-- **API keys** go to the Secret Service. GNOME and Plasma have one; on Hyprland, Sway and other window managers, add `services.gnome.gnome-keyring.enable = true;`.
-- **On Wayland**, Flow dictation and global shortcuts go through `xdg-desktop-portal`, which the NixOS GNOME, Plasma and Hyprland modules turn on for you.
-- **The tray icon on GNOME** needs the AppIndicator extension: add `pkgs.gnomeExtensions.appindicator` and turn it on in Extensions. Without it, launch Coucou again to open its window.
-- **WhatsApp.** *Install WhatsApp* downloads GOWA's build for generic Linux. If it doesn't start (the dot stays grey and `~/.local/share/coucou/coucou.log` says `GOWA could not start`), add `programs.nix-ld.enable = true;` so programs built for other distributions can run.
+- **Licença.** O pacote é marcado como não livre: o código é MIT, mas o nome, o Mochi, o ícone e os sons não são (veja [LICENSE-ASSETS.md](LICENSE-ASSETS.md)). Compilá-lo para você mesmo é permitido, e é isso que o flake faz; isso também mantém o Coucou fora dos caches públicos de binários. O módulo e os `packages` do flake o permitem por conta própria; com o overlay, sua configuração decide.
+- **Os hooks do Claude Code** funcionam como em qualquer Linux. O Coucou copia seu relay para `~/.local/share/coucou/bin/` a cada abertura, então os hooks em `~/.claude/settings.json` continuam funcionando entre atualizações e coletas de lixo. **Iniciar no login** e os comandos de atalho nos Ajustes usam o `coucou` do seu `PATH`, pelo mesmo motivo.
+- **As chaves de API** vão para o Secret Service. GNOME e Plasma têm um; no Hyprland, Sway e outros gerenciadores de janelas, adicione `services.gnome.gnome-keyring.enable = true;`.
+- **No Wayland**, o ditado do Flow e os atalhos globais passam pelo `xdg-desktop-portal`, que os módulos de GNOME, Plasma e Hyprland do NixOS ativam para você.
+- **O ícone na bandeja do GNOME** precisa da extensão AppIndicator: adicione `pkgs.gnomeExtensions.appindicator` e ative-a em Extensões. Sem ela, abra o Coucou de novo para abrir sua janela.
+- **WhatsApp.** *Instalar WhatsApp* baixa o build do GOWA para Linux genérico. Se ele não iniciar (o ponto fica cinza e o `~/.local/share/coucou/coucou.log` diz `GOWA could not start`), adicione `programs.nix-ld.enable = true;` para que programas feitos para outras distribuições possam rodar.
 
-### Build from source
+### Compilar a partir do código-fonte
 
-**macOS** — requirements: macOS 15+, Xcode 16+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+**macOS** — requisitos: macOS 15+, Xcode 16+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 brew install xcodegen
 git clone https://github.com/Louis-CFM/coucou.git
 cd coucou/NotchBuddy
 xcodegen
-open NotchBuddy.xcodeproj   # then ⌘R
+open NotchBuddy.xcodeproj   # depois ⌘R
 ```
 
-**Windows** — requirements: [Rust](https://rustup.rs), Node 20+, MSVC build tools.
+**Windows** — requisitos: [Rust](https://rustup.rs), Node 20+, ferramentas de build do MSVC.
 
 ```powershell
 git clone https://github.com/Louis-CFM/coucou.git
 cd coucou/windows
 npm install
-npm run pack                # installer lands in windows/release/
+npm run pack                # o instalador fica em windows/release/
 ```
 
-**Linux** — requirements: [Rust](https://rustup.rs), Node 20+, and the WebKitGTK,
-gtk-layer-shell and appindicator development packages (Debian/Ubuntu names below).
+**Linux** — requisitos: [Rust](https://rustup.rs), Node 20+ e os pacotes de desenvolvimento do WebKitGTK,
+gtk-layer-shell e appindicator (nomes do Debian/Ubuntu abaixo).
 
 ```bash
 sudo apt install build-essential pkg-config \
@@ -451,66 +460,66 @@ sudo apt install build-essential pkg-config \
 git clone https://github.com/Louis-CFM/coucou.git
 cd coucou/windows
 npm install
-npm run pack                # AppImage, .deb and .rpm land in windows/release/
+npm run pack                # AppImage, .deb e .rpm ficam em windows/release/
 ```
 
-On NixOS, `nix develop` gives you all of this: then `cd windows && npm ci && npm run tauri dev`.
+No NixOS, `nix develop` traz tudo isso: depois `cd windows && npm ci && npm run tauri dev`.
 
-**Android** — requirements: JDK 17 and the Android SDK (platform 35).
+**Android** — requisitos: JDK 17 e o Android SDK (plataforma 35).
 
 ```bash
 git clone https://github.com/Louis-CFM/coucou.git
 cd coucou/android
-./gradlew assembleDebug      # the APK lands in app/build/outputs/apk/debug/
+./gradlew assembleDebug      # o APK fica em app/build/outputs/apk/debug/
 ```
 
-## Setup
+## Configuração
 
-On the Mac, open Coucou from the Dock or the menu bar: its window has every setting under **Notch** (⌘,). On Windows and Linux, click the Coucou icon in the system tray → **Settings…**
+No Mac, abra o Coucou pelo Dock ou pela barra de menus: a janela tem todos os ajustes em **Notch** (⌘,). No Windows e no Linux, clique no ícone do Coucou na bandeja do sistema → **Ajustes…**
 
-| What | Why | Where the key goes |
+| O quê | Para quê | Onde fica a chave |
 |---|---|---|
-| **Claude Code hooks** | live sessions and approvals | **Install hooks** — Coucou backs up `~/.claude/settings.json`, merges its hooks and shows you the diff before writing anything |
-| **Claude plan** *(macOS, GitHub build)* | Plan usage gauge in the notch header | **Install relay** in Settings → Agents → Plan usage, then enable "Show in the notch" |
-| **Gemini CLI hooks** | Gemini CLI sessions in the island | **Install hooks** in Settings → Gemini CLI — backs up `~/.gemini/settings.json` |
-| **Antigravity (agy) hooks** | agy sessions in the island, and *(macOS, optional)* its commands approved from the notch | **Install hooks** in Settings → Antigravity — backs up `~/.gemini/config/hooks.json`; then turn on **Approve commands from the notch** |
-| **Anthropic API key** | chat and questions about files | Settings → Anthropic API · Keychain / Windows Credential Manager / Secret Service |
-| **Google AI API key** *(macOS)* | chat with Google AI (Gemini) | Settings → Chat — other providers · Keychain |
-| **OpenAI API key** *(macOS)* | chat with OpenAI | Settings → Chat — other providers · Keychain |
-| **Ollama server** *(macOS)* | chat with local models via Ollama | Settings → Chat → Local models → **Connect** |
-| **LM Studio server** *(macOS)* | chat with local models via LM Studio | Settings → Chat → Local models → **Connect** |
-| **iPhone** *(macOS)* | sessions, approvals, questions and Mochi on your iPhone | Settings → General → iPhone · your private iCloud, see [docs/IPHONE.md](docs/IPHONE.md) |
-| **Android phone** *(Windows, Linux)* | sessions, approvals, questions and chat on your Android phone | Settings → Android phone · off by default, your local network only, see [android/README.md](android/README.md) |
-| **Active pills** *(macOS)* | choose which tools and agents appear in the island | Settings → Active pills |
-| **Flow dictation** *(macOS, GitHub build)* | hold a key, speak, the words are pasted | Coucou → Flow → Settings · the Accessibility and Microphone permissions |
-| **Parakeet** *(macOS, Apple silicon)* | offline dictation, more accurate | Coucou → Flow → Settings → Recognition → **Download** (about 650 MB) |
-| Stripe, n8n, GitHub, Vercel, Resend, Notion, Cal.com | the service pills | Keychain / Windows Credential Manager / Secret Service, all optional |
-| **WhatsApp** *(macOS GitHub build, Windows, Linux; experimental)* | your WhatsApp messages in the notch or the island, and replies | Settings → Integrations → WhatsApp · a gateway on your Mac, see [WhatsApp (experimental)](#whatsapp-experimental) |
+| **Hooks do Claude Code** | sessões ao vivo e aprovações | **Instalar hooks** — o Coucou faz backup do `~/.claude/settings.json`, mescla seus hooks e mostra o diff antes de gravar qualquer coisa |
+| **Plano Claude** *(macOS, build do GitHub)* | Medidor de uso do plano no cabeçalho do notch | **Instalar relay** em Ajustes → Agentes → Uso do plano, depois ative "Mostrar no notch" |
+| **Hooks do Gemini CLI** | sessões do Gemini CLI na ilha | **Instalar hooks** em Ajustes → Gemini CLI — faz backup do `~/.gemini/settings.json` |
+| **Hooks do Antigravity (agy)** | sessões do agy na ilha e *(macOS, opcional)* seus comandos aprovados pelo notch | **Instalar hooks** em Ajustes → Antigravity — faz backup do `~/.gemini/config/hooks.json`; depois ative **Aprovar comandos pelo notch** |
+| **Chave de API da Anthropic** | chat e perguntas sobre arquivos | Ajustes → Anthropic API · Keychain / Gerenciador de Credenciais do Windows / Secret Service |
+| **Chave de API do Google AI** *(macOS)* | chat com o Google AI (Gemini) | Ajustes → Chat — outros provedores · Keychain |
+| **Chave de API da OpenAI** *(macOS)* | chat com a OpenAI | Ajustes → Chat — outros provedores · Keychain |
+| **Servidor Ollama** *(macOS)* | chat com modelos locais via Ollama | Ajustes → Chat → Modelos locais → **Conectar** |
+| **Servidor LM Studio** *(macOS)* | chat com modelos locais via LM Studio | Ajustes → Chat → Modelos locais → **Conectar** |
+| **iPhone** *(macOS)* | sessões, aprovações, perguntas e o Mochi no seu iPhone | Ajustes → Geral → iPhone · seu iCloud privado, veja [docs/IPHONE.md](docs/IPHONE.md) |
+| **Celular Android** *(Windows, Linux)* | sessões, aprovações, perguntas e chat no seu celular Android | Ajustes → Celular Android · desligado por padrão, só na sua rede local, veja [android/README.md](android/README.md) |
+| **Pílulas ativas** *(macOS)* | escolher quais ferramentas e agentes aparecem na ilha | Ajustes → Pílulas ativas |
+| **Ditado do Flow** *(macOS, build do GitHub)* | segure uma tecla, fale, as palavras são coladas | Coucou → Flow → Ajustes · as permissões de Acessibilidade e Microfone |
+| **Parakeet** *(macOS, Apple silicon)* | ditado offline, mais preciso | Coucou → Flow → Ajustes → Reconhecimento → **Baixar** (cerca de 650 MB) |
+| Stripe, n8n, GitHub, Vercel, Resend, Notion, Cal.com | as pílulas de serviços | Keychain / Gerenciador de Credenciais do Windows / Secret Service, todas opcionais |
+| **WhatsApp** *(build do GitHub no macOS, Windows, Linux; experimental)* | suas mensagens do WhatsApp no notch ou na ilha, e respostas | Ajustes → Integrações → WhatsApp · um gateway no seu Mac, veja [WhatsApp (experimental)](#whatsapp-experimental) |
 
-If Coucou isn't running, the hook exits immediately: **Claude Code is never blocked.**
+Se o Coucou não estiver rodando, o hook encerra na hora: **o Claude Code nunca fica bloqueado.**
 
 ### WhatsApp (experimental)
 
-*macOS (GitHub build), and Windows and Linux since 0.5.3.* The WhatsApp pill shows your incoming messages in the notch, one row per conversation, and lets you reply without opening WhatsApp. WhatsApp has no API for personal accounts, so Coucou goes through an **unofficial gateway that runs on your Mac** and speaks the WhatsApp Web protocol: [GOWA](https://github.com/aldinokemal/go-whatsapp-web-multidevice) (recommended) or [OpenWA](https://github.com/rmyndharis/OpenWA). Coucou only reads and sends through that gateway.
+*macOS (build do GitHub), e Windows e Linux desde a 0.5.3.* A pílula do WhatsApp mostra suas mensagens recebidas no notch, uma linha por conversa, e deixa você responder sem abrir o WhatsApp. O WhatsApp não tem API para contas pessoais, então o Coucou passa por um **gateway não oficial que roda no seu Mac** e fala o protocolo do WhatsApp Web: o [GOWA](https://github.com/aldinokemal/go-whatsapp-web-multidevice) (recomendado) ou o [OpenWA](https://github.com/rmyndharis/OpenWA). O Coucou só lê e envia por esse gateway.
 
-> **Unofficial.** Use it on your own account only. WhatsApp may restrict an account that abuses it (bulk messages, automation). Coucou only replies in a conversation that wrote to you, a few messages a minute at most.
+> **Não oficial.** Use apenas na sua própria conta. O WhatsApp pode restringir uma conta que abuse dele (mensagens em massa, automação). O Coucou só responde numa conversa que escreveu para você, no máximo algumas mensagens por minuto.
 
-**Set it up in three steps, no Terminal:**
+**Configure em três passos, sem Terminal:**
 
-1. **Turn it on.** In Coucou: Settings → Integrations → WhatsApp (experimental) → **Show my WhatsApp messages**.
-2. **Click Install WhatsApp.** Coucou downloads [GOWA](https://github.com/aldinokemal/go-whatsapp-web-multidevice), the open-source gateway, from its GitHub releases (the build for your Mac, about 15 MB, once), checks it against the SHA-256 GOWA publishes, and starts it. It starts and stops with Coucou from then on.
-3. **Scan the QR code** that shows right there: on your phone, WhatsApp → Settings → Linked devices → Link a device. The dot turns green and the pill fills in as messages arrive.
+1. **Ative.** No Coucou: Ajustes → Integrações → WhatsApp (experimental) → **Mostrar minhas mensagens do WhatsApp**.
+2. **Clique em Instalar WhatsApp.** O Coucou baixa o [GOWA](https://github.com/aldinokemal/go-whatsapp-web-multidevice), o gateway open source, das releases dele no GitHub (o build para o seu Mac, cerca de 15 MB, uma vez), confere com o SHA-256 que o GOWA publica e o inicia. A partir daí ele inicia e para junto com o Coucou.
+3. **Escaneie o QR code** que aparece ali mesmo: no celular, WhatsApp → Configurações → Dispositivos conectados → Conectar um dispositivo. O ponto fica verde e a pílula se preenche conforme as mensagens chegam.
 
-The gateway lives in `~/Library/Application Support/Coucou/GOWA`, next to the WhatsApp session it keeps, so you scan once. **Update** in the same place gets GOWA's latest version. That download is the only time Coucou goes online for WhatsApp, and only when you click. On Windows it lives in `%LOCALAPPDATA%\Coucou\GOWA`, on Linux in `~/.local/share/coucou/GOWA`.
+O gateway fica em `~/Library/Application Support/Coucou/GOWA`, ao lado da sessão do WhatsApp que ele guarda, então você escaneia uma vez só. **Atualizar**, no mesmo lugar, pega a versão mais recente do GOWA. Esse download é a única vez que o Coucou acessa a internet para o WhatsApp, e só quando você clica. No Windows ele fica em `%LOCALAPPDATA%\Coucou\GOWA`, no Linux em `~/.local/share/coucou/GOWA`.
 
-Coucou tells the gateway where to post new messages (a small server on `127.0.0.1`, port 47823 by default, never reachable from another machine), with a random secret kept in the Keychain; every delivery is checked against its HMAC-SHA256 signature. If no message comes that way, Coucou checks every 20 seconds instead.
+O Coucou informa ao gateway onde postar as novas mensagens (um pequeno servidor em `127.0.0.1`, porta 47823 por padrão, nunca acessível de outra máquina), com um segredo aleatório guardado no Keychain; cada entrega é conferida pela sua assinatura HMAC-SHA256. Se nenhuma mensagem chegar por esse caminho, o Coucou verifica a cada 20 segundos.
 
 <details>
-<summary><b>Advanced: run the gateway yourself (GOWA by hand, or OpenWA)</b></summary>
+<summary><b>Avançado: rode o gateway você mesmo (GOWA manualmente, ou OpenWA)</b></summary>
 
-Everything below is under **Advanced: your own gateway** in the same Settings section.
+Tudo abaixo fica em **Avançado: seu próprio gateway**, na mesma seção dos Ajustes.
 
-**GOWA by hand.** Download `whatsapp_<version>_darwin_arm64.zip` (Apple silicon) or `…_darwin_amd64.zip` (Intel) from the [latest release](https://github.com/aldinokemal/go-whatsapp-web-multidevice/releases/latest). The zip holds one binary, `darwin-arm64` or `darwin-amd64`. In the folder it unzipped to:
+**GOWA manualmente.** Baixe `whatsapp_<versão>_darwin_arm64.zip` (Apple silicon) ou `…_darwin_amd64.zip` (Intel) da [última release](https://github.com/aldinokemal/go-whatsapp-web-multidevice/releases/latest). O zip contém um binário, `darwin-arm64` ou `darwin-amd64`. Na pasta em que ele foi descompactado:
 
 ```bash
 xattr -d com.apple.quarantine ./darwin-arm64
@@ -524,9 +533,9 @@ chmod +x ./darwin-arm64
 ./darwin-arm64 rest --host=127.0.0.1 --port=3000 --auto-download-media=false
 ```
 
-Add `--basic-auth=user:password` to protect it with a password, and put the same `user:password` in Coucou. Keep `http://127.0.0.1:3000`, **Save**, then **Test connection**. The address and the password go to the Keychain.
+Adicione `--basic-auth=usuario:senha` para protegê-lo com uma senha, e coloque o mesmo `usuario:senha` no Coucou. Mantenha `http://127.0.0.1:3000`, **Salvar**, depois **Testar conexão**. O endereço e a senha vão para o Keychain.
 
-**OpenWA instead.** Start it with the Baileys engine and allow its webhook to reach your Mac, then pick **OpenWA** with `http://127.0.0.1:2785` and its API key (`data/.api-key` on first start):
+**OpenWA no lugar.** Inicie-o com o motor Baileys e permita que o webhook dele alcance o seu Mac, depois escolha **OpenWA** com `http://127.0.0.1:2785` e a chave de API dele (`data/.api-key` na primeira inicialização):
 
 ```bash
 ENGINE_TYPE=baileys SSRF_ALLOWED_HOSTS=127.0.0.1 npm run start:prod
@@ -534,114 +543,114 @@ ENGINE_TYPE=baileys SSRF_ALLOWED_HOSTS=127.0.0.1 npm run start:prod
 
 </details>
 
-**What it does**
-- One row per conversation: initials, name, the last message cut short, the unread count. Photos, voice messages and documents show as a label (« Photo », « Voice message », « Document »); nothing is downloaded.
-- A new message: Mochi's little happy face, a sound if sounds are on, and the island opens under its usual rules.
-- Click a conversation: its last ten messages and a reply field. Return sends, Shift-Return starts a new line, Esc goes back.
-- Read receipts only when you open a conversation (or, if you turn that off, only when you reply). Never when a message just arrives.
-- Groups stay quiet unless you're mentioned; chats you ignore never show (right-click a row, or Settings); quiet during a macOS Focus when the system lets Coucou read it.
+**O que ele faz**
+- Uma linha por conversa: iniciais, nome, a última mensagem resumida, o número de não lidas. Fotos, mensagens de voz e documentos aparecem como um rótulo (« Foto », « Mensagem de voz », « Documento »); nada é baixado.
+- Uma mensagem nova: a carinha feliz do Mochi, um som se os sons estiverem ligados, e a ilha abre conforme as regras de sempre.
+- Clique numa conversa: as últimas dez mensagens e um campo de resposta. Enter envia, Shift-Enter começa uma nova linha, Esc volta.
+- Confirmações de leitura só quando você abre uma conversa (ou, se você desligar isso, só quando você responde). Nunca quando uma mensagem simplesmente chega.
+- Grupos ficam quietos a menos que você seja mencionado; conversas que você ignora nunca aparecem (clique com o botão direito numa linha, ou nos Ajustes); silêncio durante um Foco do macOS quando o sistema deixa o Coucou lê-lo.
 
-**Privacy.** Coucou talks only to the gateway on your Mac (and to GitHub when you click Install or Update, to fetch GOWA itself). Messages stay in memory, are never written to disk or to a log, and are forgotten when Coucou quits or WhatsApp is turned off. No profile photo is fetched: they live on WhatsApp's servers, so the pill shows initials.
+**Privacidade.** O Coucou fala só com o gateway no seu Mac (e com o GitHub quando você clica em Instalar ou Atualizar, para baixar o próprio GOWA). As mensagens ficam na memória, nunca são gravadas em disco nem em log, e são esquecidas quando o Coucou fecha ou o WhatsApp é desligado. Nenhuma foto de perfil é baixada: elas ficam nos servidores do WhatsApp, então a pílula mostra iniciais.
 
-**Limits.** No profile photos, no voice-message duration (neither gateway gives it), no new conversations from Coucou, no media sending. The gateway must run for messages to arrive. Following a Focus needs Coucou to be signed with Apple's Communication Notifications capability; until then that setting says it's unavailable.
+**Limites.** Sem fotos de perfil, sem duração das mensagens de voz (nenhum dos gateways informa), sem novas conversas pelo Coucou, sem envio de mídia. O gateway precisa estar rodando para as mensagens chegarem. Seguir um Foco exige que o Coucou seja assinado com a capability Communication Notifications da Apple; até lá, esse ajuste aparece como indisponível.
 
-### Supported agents
+### Agentes suportados
 
-| Agent | How it connects (Mac) | Mac-only? |
+| Agente | Como se conecta (Mac) | Só no Mac? |
 |---|---|---|
-| Claude Code | Settings → Claude Code → **Install hooks** | No |
-| Gemini CLI | Settings → Gemini CLI → **Install hooks** | No |
-| Antigravity | Settings → Antigravity → **Install hooks** | No |
-| Cursor | Hooks installed automatically alongside Claude Code | No |
-| Codex | `--agent codex` flag; Settings → Codex → **Install hooks** | No |
-| Copilot CLI | `--agent copilot` flag + camelCase events | No |
-| Muse Code | `--agent muse` flag | No |
-| OpenCode | Plugin — **Settings → OpenCode Plugin → Install** | No |
-| Amp | Plugin — **Settings → Amp Plugin → Install** | No |
-| Hermes | Plugin — **Settings → Agents → Hermes → Install** | No |
-| Any other | `--agent <name>` flag; see [`docs/AGENTS.md`](docs/AGENTS.md) | No |
+| Claude Code | Ajustes → Claude Code → **Instalar hooks** | Não |
+| Gemini CLI | Ajustes → Gemini CLI → **Instalar hooks** | Não |
+| Antigravity | Ajustes → Antigravity → **Instalar hooks** | Não |
+| Cursor | Hooks instalados automaticamente junto com o Claude Code | Não |
+| Codex | flag `--agent codex`; Ajustes → Codex → **Instalar hooks** | Não |
+| Copilot CLI | flag `--agent copilot` + eventos em camelCase | Não |
+| Muse Code | flag `--agent muse` | Não |
+| OpenCode | Plugin — **Ajustes → Plugin do OpenCode → Instalar** | Não |
+| Amp | Plugin — **Ajustes → Plugin do Amp → Instalar** | Não |
+| Hermes | Plugin — **Ajustes → Agentes → Hermes → Instalar** | Não |
+| Qualquer outro | flag `--agent <nome>`; veja [`docs/AGENTS.md`](docs/AGENTS.md) | Não |
 
-OpenCode, Amp and Hermes use a plugin model rather than a hook command. Coucou installs the plugin file into `~/.config/opencode/plugins/`, `~/.config/amp/plugins/` and `~/.hermes/plugins/coucou/` respectively. On Windows and Linux the plugins start the `coucou-hook` relay directly — see [`windows/README.md`](windows/README.md#supported-agents).
+OpenCode, Amp e Hermes usam um modelo de plugin em vez de um comando de hook. O Coucou instala o arquivo do plugin em `~/.config/opencode/plugins/`, `~/.config/amp/plugins/` e `~/.hermes/plugins/coucou/`, respectivamente. No Windows e no Linux os plugins iniciam diretamente o relay `coucou-hook` — veja [`windows/README.md`](windows/README.md#supported-agents).
 
-Agents running on a server (VS Code Remote - SSH, an SSH environment in the Claude app, Codex on a dev box) can reach Coucou on your Mac through an SSH tunnel: see [`docs/REMOTE.md`](docs/REMOTE.md).
+Agentes rodando num servidor (VS Code Remote - SSH, um ambiente SSH no app do Claude, Codex numa máquina de desenvolvimento) podem alcançar o Coucou no seu Mac por um túnel SSH: veja [`docs/REMOTE.md`](docs/REMOTE.md).
 
-## Things to try
+## Coisas para experimentar
 
-| Do this | Mochi does that |
+| Faça isto | O Mochi faz aquilo |
 |---|---|
-| Hover the notch (top edge on Windows and Linux) | peeks out and says hi 👋 |
-| Click it | opens |
-| Hover Mochi | blinks, eyes grow |
-| Click Mochi | squish + annoyed |
-| Click 3 times fast | 😵‍💫 dizzy for a few seconds |
-| Drag a file onto the island | turns into a box and swallows it |
-| Drag Mochi onto a window *(macOS)* | attaches it as context |
-| Click the model name above the chat box *(macOS)* | switch AI provider or model |
-| Say « OK Coucou, play some music » *(macOS)* | listens, thinks, and does it |
-| Hold right ⌥ and speak, in any app *(macOS)* | Mochi listens in the pill, your words are pasted |
-| Hover the pill at the bottom of the screen *(macOS)* | opens a toolbar: dictate, record a call, open Coucou |
+| Passe o mouse no notch (borda de cima no Windows e no Linux) | dá uma espiada e diz oi 👋 |
+| Clique nele | abre |
+| Passe o mouse no Mochi | pisca, os olhos crescem |
+| Clique no Mochi | se amassa + fica irritado |
+| Clique 3 vezes rápido | 😵‍💫 fica tonto por alguns segundos |
+| Arraste um arquivo para a ilha | vira uma caixa e o engole |
+| Arraste o Mochi para uma janela *(macOS)* | anexa-a como contexto |
+| Clique no nome do modelo acima da caixa de chat *(macOS)* | troca de provedor ou modelo de IA |
+| Diga « OK Coucou, toca uma música » *(macOS)* | escuta, pensa e faz |
+| Segure o ⌥ direito e fale, em qualquer app *(macOS)* | o Mochi escuta na pílula, suas palavras são coladas |
+| Passe o mouse na pílula na parte de baixo da tela *(macOS)* | abre uma barra de ferramentas: ditar, gravar uma chamada, abrir o Coucou |
 
-## How it works
+## Como funciona
 
 **macOS**
 
-- **Island**: a borderless `NSPanel` hugging the notch, driven by a small state machine (`hidden → petit → home`).
-- **Character**: drawn in SwiftUI `Canvas` + `TimelineView` at 60 fps — squircle body, eyes projected on a sphere, spring animations. No Rive, no Lottie, no images.
-- **Mochi's room**: one painted picture, with what moves drawn over it in a `Canvas` (the weather cut to the window glass by a mask, the screen, the clock, the plant, the door, Mochi). The rules are in `MochiRoom.swift`, tested by `scripts/test-mochi-room.sh`.
-- **Claude Code**: a tiny `nb-hook` script receives hook events and forwards them over a Unix socket to the app. For approvals it waits for your click, then answers the hook.
-- **Integrations**: lightweight pollers, paused when nothing is watching.
-- **Declared pills**: `PillCatalog.swift` is the single source of truth — every pill (coding tools, agents, AI providers, services) is declared there with its ID, color and category.
-- **Sounds**: 28 short WAVs played through preloaded `AVAudioPlayer`s.
+- **Ilha**: um `NSPanel` sem bordas colado ao notch, controlado por uma pequena máquina de estados (`hidden → petit → home`).
+- **Personagem**: desenhado com `Canvas` + `TimelineView` do SwiftUI a 60 fps — corpo de squircle, olhos projetados numa esfera, animações de mola. Sem Rive, sem Lottie, sem imagens.
+- **O quarto do Mochi**: uma única imagem pintada, com o que se mexe desenhado por cima num `Canvas` (o clima recortado no vidro da janela por uma máscara, a tela, o relógio, a planta, a porta, o Mochi). As regras estão em `MochiRoom.swift`, testadas por `scripts/test-mochi-room.sh`.
+- **Claude Code**: um pequeno script `nb-hook` recebe os eventos de hook e os repassa por um socket Unix ao app. Para aprovações ele espera o seu clique e depois responde ao hook.
+- **Integrações**: pollers leves, pausados quando ninguém está olhando.
+- **Pílulas declaradas**: `PillCatalog.swift` é a única fonte da verdade — cada pílula (ferramentas de programação, agentes, provedores de IA, serviços) é declarada ali com seu ID, cor e categoria.
+- **Sons**: 28 WAVs curtos tocados por `AVAudioPlayer`s pré-carregados.
 
-The macOS app is native Swift 6 / SwiftUI / AppKit with **zero third-party dependencies**.
+O app do macOS é Swift 6 / SwiftUI / AppKit nativo com **zero dependências de terceiros**.
 
 **iPhone**
 
-- A native SwiftUI app sharing Mochi's engine, the pills and the diff engine with the Mac through `CoucouKit`.
-- The Mac publishes sessions, turns and services to a private CloudKit zone in your iCloud (sensitive fields encrypted with your iCloud keys); the iPhone reads them and writes back decisions, answers and instructions, which the Mac only applies when they match what it is waiting on.
-- Live Activities are started and updated by APNs pushes through [`relay/`](relay/), a stateless Cloudflare Worker that holds the APNs key and only sees the agent's name and state.
+- Um app SwiftUI nativo que compartilha com o Mac o motor do Mochi, as pílulas e o motor de diff, via `CoucouKit`.
+- O Mac publica sessões, turnos e serviços numa zona privada do CloudKit no seu iCloud (campos sensíveis criptografados com suas chaves do iCloud); o iPhone os lê e devolve decisões, respostas e instruções, que o Mac só aplica quando correspondem ao que ele está esperando.
+- As Live Activities são iniciadas e atualizadas por pushes APNs via [`relay/`](relay/), um Cloudflare Worker sem estado que guarda a chave APNs e só vê o nome e o estado do agente.
 
 **Windows**
 
-- A [Tauri 2](https://tauri.app) app (Rust + TypeScript): the island is a transparent, always-on-top window that never steals focus, Mochi is drawn in Canvas 2D with the same shapes, timings and sounds as on the Mac.
-- Claude Code hooks go through a tiny `coucou-hook.exe` and a named pipe; keys live in Windows Credential Manager.
-- Details and differences in [`windows/README.md`](windows/README.md).
+- Um app [Tauri 2](https://tauri.app) (Rust + TypeScript): a ilha é uma janela transparente, sempre no topo, que nunca rouba o foco; o Mochi é desenhado em Canvas 2D com as mesmas formas, tempos e sons do Mac.
+- Os hooks do Claude Code passam por um pequeno `coucou-hook.exe` e um named pipe; as chaves ficam no Gerenciador de Credenciais do Windows.
+- Detalhes e diferenças em [`windows/README.md`](windows/README.md).
 
 **Linux**
 
-- The same Tauri app as Windows. On Wayland the island is a gtk-layer-shell
-  overlay anchored to the top edge, and click-through is its input region.
-- Claude Code hooks go through the same `coucou-hook`, over a Unix socket in
-  `$XDG_RUNTIME_DIR`; keys live in the Secret Service.
+- O mesmo app Tauri do Windows. No Wayland a ilha é um overlay gtk-layer-shell
+  ancorado na borda de cima, e o clique atravessa pela sua região de entrada.
+- Os hooks do Claude Code passam pelo mesmo `coucou-hook`, por um socket Unix em
+  `$XDG_RUNTIME_DIR`; as chaves ficam no Secret Service.
 
 **Android**
 
-- A native Kotlin and Jetpack Compose app; Mochi is drawn in code, ported from the Windows app, with his outfits and sounds.
-- The phone link (`windows/src-tauri/src/phone_link`) is an opt-in server in the Windows and Linux app, on your local network only: TLS with a certificate pinned at pairing, a pairing code that "Pair again" replaces (and disconnects every phone), and approvals bound to the exact request the computer is waiting on. The protocol is in [`docs/ANDROID_LINK.md`](docs/ANDROID_LINK.md).
+- Um app nativo em Kotlin e Jetpack Compose; o Mochi é desenhado em código, portado do app do Windows, com suas roupas e sons.
+- A conexão com o celular (`windows/src-tauri/src/phone_link`) é um servidor opcional no app do Windows e do Linux, só na sua rede local: TLS com um certificado fixado no pareamento, um código de pareamento que "Parear de novo" substitui (e desconecta todos os celulares), e aprovações vinculadas ao pedido exato que o computador está esperando. O protocolo está em [`docs/ANDROID_LINK.md`](docs/ANDROID_LINK.md).
 
-## Contributing
+## Contribuindo
 
-Issues and PRs are very welcome — new integrations, new emotes, new sounds, bug fixes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues e PRs são muito bem-vindos — novas integrações, novas expressões, novos sons, correções de bugs. Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Want to add or improve a translation? Open a PR with changes to `NotchBuddy/Resources/Localizable.xcstrings`.
+Quer adicionar ou melhorar uma tradução? Abra um PR com mudanças em `NotchBuddy/Resources/Localizable.xcstrings`.
 
-## Credits
+## Créditos
 
-Built by [Louis Raillé](https://louisraille.fr) with Claude Code. Next up: [Botan](https://louisraille.fr/botan), Mochi in real life.
-Coucou for Android and the phone link by [Rhytam Biswas (@Rhytam23)](https://github.com/Rhytam23).
-Thanks to everyone who sent a pull request — see [contributors](https://github.com/Louis-CFM/coucou/graphs/contributors).
-Inspired by the notch-companion concepts shared by design studios — this project is independent and not affiliated with any of them.
+Feito por [Louis Raillé](https://louisraille.fr) com o Claude Code. Próximo passo: [Botan](https://louisraille.fr/botan), o Mochi na vida real.
+Coucou para Android e a conexão com o celular por [Rhytam Biswas (@Rhytam23)](https://github.com/Rhytam23).
+Obrigado a todos que enviaram um pull request — veja os [contribuidores](https://github.com/Louis-CFM/coucou/graphs/contributors).
+Inspirado nos conceitos de companheiros de notch compartilhados por estúdios de design — este projeto é independente e não tem vínculo com nenhum deles.
 
-## License
+## Licença
 
-- **Code:** [MIT](LICENSE) — use it, fork it, learn from it, just keep the copyright notice. The Android app and the phone link are © Rhytam Biswas, also under MIT ([android/LICENSE](android/LICENSE)).
-- **Name, Mochi character, icon, sounds and media:** © Louis Raillé, all rights reserved — see [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Shipping your own fork? Give it your own name and character.
+- **Código:** [MIT](LICENSE) — use, faça fork, aprenda com ele, só mantenha o aviso de copyright. O app Android e a conexão com o celular são © Rhytam Biswas, também sob MIT ([android/LICENSE](android/LICENSE)).
+- **Nome, personagem Mochi, ícone, sons e mídias:** © Louis Raillé, todos os direitos reservados — veja [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Vai distribuir seu próprio fork? Dê a ele seu próprio nome e personagem.
 
 <div align="center">
 
-**If Mochi made you smile, a ⭐ helps a lot.**
+**Se o Mochi te fez sorrir, uma ⭐ ajuda muito.**
 
-[Website](https://louis-cfm.github.io/coucou/) · [Botan](https://louisraille.fr/botan) · [Privacy](https://louis-cfm.github.io/coucou/privacy.html) · [Terms](https://louis-cfm.github.io/coucou/terms.html) · [Support](https://louis-cfm.github.io/coucou/support.html)
+[Site](https://louis-cfm.github.io/coucou/) · [Botan](https://louisraille.fr/botan) · [Privacidade](https://louis-cfm.github.io/coucou/privacy.html) · [Termos](https://louis-cfm.github.io/coucou/terms.html) · [Suporte](https://louis-cfm.github.io/coucou/support.html)
 
 </div>
 # coucou-linux-fork
