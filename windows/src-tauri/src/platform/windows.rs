@@ -352,6 +352,31 @@ pub fn cursor_physical() -> Option<(f64, f64)> {
 
 /// True while the left mouse button is held — the only signal we get that a
 /// drag might be in flight before it reaches the window.
+/// Windows never makes the island a layer-shell surface.
+pub fn is_layer_surface() -> bool {
+    false
+}
+
+/// Follows the cursor while the left button is held: `on_move(dx, dy)` in
+/// physical pixels since the press, then `on_end` once it is let go.
+pub fn follow_pointer(
+    _app: &AppHandle,
+    _win: &WebviewWindow,
+    on_move: impl Fn(f64, f64) + Send + 'static,
+    on_end: impl FnOnce() + Send + 'static,
+) {
+    std::thread::spawn(move || {
+        let Some((x0, y0)) = cursor_physical() else { return on_end() };
+        while left_button_down() {
+            if let Some((x, y)) = cursor_physical() {
+                on_move(x - x0, y - y0);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(16));
+        }
+        on_end();
+    });
+}
+
 pub fn left_button_down() -> bool {
     unsafe { (GetAsyncKeyState(VK_LBUTTON.0 as i32) as u16 & 0x8000) != 0 }
 }

@@ -118,6 +118,9 @@ pub struct Prefs {
     pub voice_gender: String,
     /// One short press of the key starts hands-free dictation, instead of two.
     pub one_tap_hands_free: bool,
+    /// Where the user dragged the pill's window (physical pixels, its top-left
+    /// corner), instead of its place on `edge`. Cleared when `edge` changes.
+    pub pill_position: Option<(i32, i32)>,
 }
 
 impl Default for Prefs {
@@ -139,6 +142,7 @@ impl Default for Prefs {
             voice_output: "system".into(),
             voice_gender: "female".into(),
             one_tap_hands_free: false,
+            pill_position: None,
         }
     }
 }

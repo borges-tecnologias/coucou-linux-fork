@@ -81,6 +81,11 @@ export class Island {
 
   private root: HTMLElement;
   private islandEl!: HTMLElement;
+  /** The grip at the open island's corner: drag it to make the island bigger or smaller. */
+  private gripEl = h("div", { id: "island-grip" });
+  private gripDrag: { x: number; zoom: number; width: number; id: number } | null = null;
+  /** The grip at the open island's other corner: drag it to move the island on the screen. */
+  private moveEl = h("div", { id: "island-move" });
   private clipEl!: HTMLElement;
   private contentEl!: HTMLElement;
   private viewsEl!: HTMLElement;
@@ -423,7 +428,12 @@ export class Island {
       this.clockEl,
       this.closedEl,
       this.countdown,
+      this.gripEl,
+      this.moveEl,
     );
+    this.wireGrip();
+    this.wireMove();
+    this.applyOpacity();
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     this.greetingCanvas.width = Math.round(EXPANDED_W * dpr);
@@ -930,7 +940,9 @@ export class Island {
     const inset = this.contentTop();
     this.islandEl.style.width = `${w}px`;
     this.islandEl.style.height = `${hh + inset}px`;
-    this.islandEl.style.borderTop = inset > 0 ? `${inset}px solid #000` : "";
+    this.islandEl.style.borderTop = inset > 0 ? `${inset}px solid var(--island-bg, #000)` : "";
+    this.gripEl.style.display = State.mode === "expanded" ? "block" : "none";
+    this.moveEl.style.display = State.mode === "expanded" ? "block" : "none";
     this.islandEl.style.borderRadius = `0 0 ${r}px ${r}px`;
     this.islandEl.style.transform = `translateX(-50%)`;
     // These follow the island as it resizes, so they belong here rather than in
@@ -1667,8 +1679,96 @@ export class Island {
     if (this.clockEl.textContent !== text) this.clockEl.textContent = text;
   }
 
+  /** Settings → General → Island transparency: the black of the island only, never its content. */
+  private applyOpacity() {
+    const o = State.settings.islandOpacity;
+    const alpha = typeof o === "number" && o > 0 && o <= 1 ? o : 1;
+    this.islandEl?.style?.setProperty?.("--island-bg", `rgba(0, 0, 0, ${alpha})`);
+  }
+
+  /**
+   * The grip resizes the whole island: Rust zooms the page and grows the window
+   * by the same factor, so everything in it keeps its proportions. The island
+   * is centred, so its width changes by twice the pointer's move.
+   */
+  private wireGrip() {
+    let queued = false;
+    let next = 0;
+    const send = () => {
+      queued = false;
+      void Bridge.setIslandZoom(next, false);
+    };
+    this.gripEl.addEventListener("mousedown", (e) => e.stopPropagation());
+    this.gripEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+      this.fsm.userInteracted();
+      this.gripDrag = { x: e.screenX, zoom: State.settings.islandZoom || 1, width: this.width.value, id: e.pointerId };
+      try {
+        this.gripEl.setPointerCapture(e.pointerId);
+      } catch {
+        // Without capture the drag still follows while the pointer is over the island.
+      }
+    });
+    this.gripEl.addEventListener("pointermove", (e) => {
+      const d = this.gripDrag;
+      if (!d || e.pointerId !== d.id) return;
+      const onScreen = d.width * d.zoom;
+      // A click with a little jitter is not a resize.
+      if (Math.abs(e.screenX - d.x) < 6) {
+        next = d.zoom;
+        return;
+      }
+      next = Math.min(2.5, Math.max(0.75, (d.zoom * (onScreen + 2 * (e.screenX - d.x))) / onScreen));
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(send);
+      }
+    });
+    const end = (e: PointerEvent) => {
+      const d = this.gripDrag;
+      if (!d || e.pointerId !== d.id) return;
+      this.gripDrag = null;
+      if (next > 0 && Math.abs(next - d.zoom) > 0.005) {
+        const zoom = Math.round(next * 100) / 100;
+        State.settings.islandZoom = zoom;
+        void Bridge.setIslandZoom(zoom, true);
+      }
+      next = 0;
+    };
+    this.gripEl.addEventListener("pointerup", end);
+    this.gripEl.addEventListener("pointercancel", end);
+    this.gripEl.addEventListener("dblclick", (e) => {
+      e.stopPropagation();
+      State.settings.islandZoom = 1;
+      void Bridge.setIslandZoom(1, true);
+    });
+  }
+
+  /**
+   * The move grip: Rust follows the pointer until the button is let go and
+   * keeps the spot (Settings has no field for it). A double click brings the
+   * island back to the top centre.
+   */
+  private wireMove() {
+    this.moveEl.addEventListener("mousedown", (e) => e.stopPropagation());
+    this.moveEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+      this.fsm.userInteracted();
+      void Bridge.islandDragStart();
+    });
+    this.moveEl.addEventListener("dblclick", (e) => {
+      e.stopPropagation();
+      void Bridge.islandResetPosition();
+    });
+  }
+
   /** Applies settings coming from Rust at boot. */
   applySettings() {
+    this.applyOpacity();
     // The closed island may have changed: what it shows, or whether it shows.
     this.closedKey = "";
     this.updateClosed();

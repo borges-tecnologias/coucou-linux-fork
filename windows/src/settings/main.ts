@@ -1116,6 +1116,34 @@ function generalSection(): HTMLElement {
     void save();
   });
 
+  // The island's size: five steps, or what the grip at its corner was dragged to.
+  const ISLAND_SIZES = [0.75, 1, 1.25, 1.5, 2];
+  const islandSize = h("select", {}) as HTMLSelectElement;
+  const fillIslandSize = () => {
+    const zoom = settings.islandZoom ?? 1;
+    const steps = ISLAND_SIZES.some((z) => Math.abs(z - zoom) < 0.005) ? ISLAND_SIZES : [...ISLAND_SIZES, zoom].sort((a, b) => a - b);
+    islandSize.replaceChildren(...steps.map((z) => h("option", { value: String(z), text: `${Math.round(z * 100)}%` })));
+    islandSize.value = String(steps.find((z) => Math.abs(z - zoom) < 0.005) ?? 1);
+  };
+  fillIslandSize();
+  islandSize.addEventListener("change", () => {
+    settings.islandZoom = Number(islandSize.value) || 1;
+    void save();
+  });
+
+  const ISLAND_OPACITIES = [1, 0.9, 0.8, 0.7, 0.6];
+  const islandOpacity = h("select", {}) as HTMLSelectElement;
+  islandOpacity.append(...ISLAND_OPACITIES.map((o) => h("option", { value: String(o), text: `${Math.round((1 - o) * 100)}%` })));
+  const syncOpacity = () => {
+    const o = settings.islandOpacity ?? 1;
+    islandOpacity.value = String(ISLAND_OPACITIES.reduce((a, b) => (Math.abs(b - o) < Math.abs(a - o) ? b : a)));
+  };
+  syncOpacity();
+  islandOpacity.addEventListener("change", () => {
+    settings.islandOpacity = Number(islandOpacity.value) || 1;
+    void save();
+  });
+
   const sound = toggle(settings.soundEnabled, (v) => { settings.soundEnabled = v; void save(); });
   const openOnHover = toggle(settings.openOnHover, (v) => { settings.openOnHover = v; void save(); });
   const autostart = toggle(settings.autostart, (v) => { settings.autostart = v; void save(); });
@@ -1123,6 +1151,8 @@ function generalSection(): HTMLElement {
     setSwitch(sound, settings.soundEnabled);
     setSwitch(openOnHover, settings.openOnHover);
     setSwitch(autostart, settings.autostart);
+    if (document.activeElement !== islandSize) fillIslandSize();
+    if (document.activeElement !== islandOpacity) syncOpacity();
     // A field being edited keeps what is in it; it catches up when it is left.
     if (document.activeElement !== volume) volume.value = String(settings.soundVolume);
     if (document.activeElement !== autoClose) {
@@ -1176,6 +1206,16 @@ function generalSection(): HTMLElement {
     h("div", { class: "row" },
       h("label", { text: t("Island lives on") }),
       screen,
+    ),
+    h("div", { class: "row" },
+      h("label", { text: t("Island size") }),
+      islandSize,
+    ),
+    h("div", { class: "hint", text: t("Or drag the grip at the corner of the open island; double-click it to go back to 100%.") }),
+    h("div", { class: "hint", text: t("Drag the dots at the open island's bottom-left corner to move it; double-click them to put it back at the top centre.") }),
+    h("div", { class: "row" },
+      h("label", { text: t("Island transparency") }),
+      islandOpacity,
     ),
     h("div", { class: "row" },
       h("label", { text: t("Launch at startup") }),

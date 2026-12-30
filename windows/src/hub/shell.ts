@@ -12,6 +12,7 @@ import { FlowBridge, type FlowPrefs, type FlowStatus, type ModelsStatus, flowKey
 import { hero, liveMochi, setVoiceLevel, setWindowShown } from "./hero";
 import { icon, keyLabel } from "./ui";
 import { searchSettings, type SettingsSearchHit } from "./search";
+import { updateBanner } from "./update-banner";
 
 export type PageId =
   | "dictation" | "notes" | "insights" | "dictionary" | "snippets" | "styles" | "flowsettings"
@@ -465,7 +466,7 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
   side.append(h("div", { class: "spacer" }), settingsButton, statusLine, h("div", { class: "hub-version", text: `Coucou ${opts.version}` }));
 
   clear(root);
-  root.append(side, h("main", { class: "hub-panel" }, scroll));
+  root.append(side, h("main", { class: "hub-panel" }, updateBanner(), scroll));
   drawStatus();
   await show(current);
 

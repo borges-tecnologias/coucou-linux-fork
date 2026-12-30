@@ -104,6 +104,10 @@ export interface Settings {
   autoCloseInterval: number;
   /** Hovering the island opens it all the way (off: hovering only peeks). */
   openOnHover: boolean;
+  /** How big the island is drawn (1 = its designed size); Rust zooms the page and the window. */
+  islandZoom: number;
+  /** How opaque the island is (1 = solid black). */
+  islandOpacity: number;
   /** Open the island for a moment when any pill finishes or hits an error. */
   alertsFromAllPills: boolean;
   /** Date and time in the middle of the compact island. */
@@ -184,6 +188,8 @@ export const DEFAULT_SETTINGS: Settings = {
   soundVolume: 0.12,
   autoCloseInterval: 15,
   openOnHover: false,
+  islandZoom: 1,
+  islandOpacity: 1,
   alertsFromAllPills: false,
   showClock: false,
   clickOpensWindow: false,

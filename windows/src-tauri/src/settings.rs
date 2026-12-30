@@ -19,6 +19,15 @@ pub struct Settings {
     /// Hovering the island opens it all the way, and it folds again shortly
     /// after the pointer leaves (the Mac's "Open on hover"). Off by default.
     pub open_on_hover: bool,
+    /// How big the island is drawn (1.0 = its designed size): Settings →
+    /// General → Island size, or the grip at the open island's corner.
+    pub island_zoom: f64,
+    /// How opaque the island is (1.0 = solid black, as designed).
+    pub island_opacity: f64,
+    /// Where the island was dragged on its display (the middle of its top
+    /// edge, logical px from the display's corner); none = top centre. Owned
+    /// by the Rust side (the move grip) — what a webview sends back is ignored.
+    pub island_position: Option<(f64, f64)>,
     pub alerts_from_all_pills: bool,
     pub absence_interval: f64,
     pub active_integrations: Vec<String>,
@@ -157,6 +166,9 @@ impl Default for Settings {
             sound_volume: 0.12,
             auto_close_interval: 15.0,
             open_on_hover: false,
+            island_zoom: 1.0,
+            island_opacity: 1.0,
+            island_position: None,
             alerts_from_all_pills: false,
             absence_interval: 180.0,
             active_integrations: vec![
@@ -468,6 +480,9 @@ mod tests {
   "soundVolume": 0.5,
   "autoCloseInterval": 30.0,
   "openOnHover": true,
+  "islandZoom": 1.5,
+  "islandOpacity": 0.8,
+  "islandPosition": [500.0, 900.0],
   "alertsFromAllPills": true,
   "absenceInterval": 60.0,
   "activeIntegrations": ["integration_notion"],
@@ -1003,6 +1018,9 @@ mod tests {
                 "soundVolume",
                 "autoCloseInterval",
                 "openOnHover",
+                "islandZoom",
+                "islandOpacity",
+                "islandPosition",
                 "alertsFromAllPills",
                 "absenceInterval",
                 "activeIntegrations",

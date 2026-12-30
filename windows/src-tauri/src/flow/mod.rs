@@ -123,6 +123,7 @@ pub fn setup(app: &AppHandle) {
     app.manage(flow.clone());
     pill::setup(app);
     let prefs = flow.store.lock().unwrap().prefs.clone();
+    pill::restore_position(app, prefs.pill_position);
     pill::update(app, |s| {
         s.edge = pill::edge_name(prefs.edge).into();
         s.hide_idle = prefs.hide_pill;
@@ -495,9 +496,16 @@ pub fn flow_status(flow: State<Arc<Flow>>) -> FlowStatus {
 #[tauri::command]
 pub fn flow_set_prefs(app: AppHandle, flow: State<Arc<Flow>>, prefs: Prefs) {
     let flow = flow.inner().clone();
+    let mut prefs = prefs;
     let before = {
         let mut store = flow.store.lock().unwrap();
         let before = store.prefs.clone();
+        // The page doesn't know where the pill was dragged: that stays, until
+        // another edge is picked, which puts the pill back on it.
+        prefs.pill_position = if prefs.edge == before.edge { before.pill_position } else { None };
+        if prefs.pill_position.is_none() {
+            pill::forget_position(&app);
+        }
         store.prefs = prefs.clone();
         store.save_prefs();
         if before.keep_days != prefs.keep_days {
@@ -675,6 +683,25 @@ pub fn pill_state(app: AppHandle) -> Option<pill::PillState> {
 #[tauri::command]
 pub fn pill_hot(app: AppHandle, rects: Vec<(f64, f64, f64, f64)>) {
     pill::set_hot(&app, rects);
+}
+
+/// The pointer went down on the pill and moved: the window follows it until it
+/// is let go. False where the pill can't be moved (a layer surface).
+#[tauri::command]
+pub fn pill_drag_start(app: AppHandle) -> bool {
+    pill::drag_start(&app)
+}
+
+/// A double click on the pill puts it back on its edge.
+#[tauri::command]
+pub fn pill_reset_position(app: AppHandle, flow: State<Arc<Flow>>) {
+    {
+        let mut store = flow.store.lock().unwrap();
+        store.prefs.pill_position = None;
+        store.save_prefs();
+    }
+    pill::forget_position(&app);
+    pill::replace(&app);
 }
 
 #[tauri::command]

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { calls, emit, internals, sent } from "./tauri.mjs";
 import { State } from "../src/core/state.ts";
-import { NO_UPDATE, headerLine, isBusy, mayOffer, percent } from "../src/core/update.ts";
+import { NO_UPDATE, bannerVersion, headerLine, isBusy, mayOffer, percent, versionsLine } from "../src/core/update.ts";
 import { Updates } from "../src/island/update.ts";
 
 const free = { paused: false, pending: false, mode: "hidden", view: "overview" };
@@ -139,4 +139,20 @@ test("the tray's Update Coucou to X… opens the card without marking anything",
   Updates.openPage();
   assert.equal(sent("update_install").length, 1);
   assert.equal(sent("update_open_page").length, 1);
+});
+
+test("Check now always names both versions", () => {
+  const tr = (key, vars) => key.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  assert.equal(versionsLine("0.8.4", "0.8.4", true, tr), "You have 0.8.4, the same version as on GitHub.");
+  assert.equal(versionsLine("0.8.4", "0.8.5", false, tr), "You have 0.8.4 and GitHub has 0.8.5.");
+  assert.equal(versionsLine("0.8.4", null, true, tr), "You have 0.8.4. No version is published on GitHub yet.");
+  assert.equal(versionsLine("0.8.4", null, false, tr), "");
+});
+
+test("the window's banner shows a new version until it is dismissed for that version", () => {
+  const out = { ...NO_UPDATE, latest: { version: "0.8.5", headline: null, pageUrl: "" } };
+  assert.equal(bannerVersion(out, null), "0.8.5");
+  assert.equal(bannerVersion(out, "0.8.5"), null);
+  assert.equal(bannerVersion({ ...out, latest: { ...out.latest, version: "0.8.6" } }, "0.8.5"), "0.8.6");
+  assert.equal(bannerVersion(NO_UPDATE, null), null);
 });

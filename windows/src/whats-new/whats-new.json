@@ -2,6 +2,116 @@
   "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.8.5",
+      "items": [
+        {
+          "icon": "update",
+          "title": {
+            "en": "Updates in one click",
+            "zh-Hans": "一键更新",
+            "hi": "एक क्लिक में अपडेट",
+            "es": "Actualizaciones con un clic",
+            "ar": "تحديثات بنقرة واحدة",
+            "fr": "Mises à jour en un clic",
+            "bn": "এক ক্লিকে আপডেট",
+            "pt-BR": "Atualizações com um clique",
+            "ru": "Обновления в один клик",
+            "id": "Pembaruan sekali klik",
+            "de": "Updates mit einem Klick",
+            "tr": "Tek tıkla güncelleme",
+            "ko": "클릭 한 번으로 업데이트",
+            "ja": "ワンクリックでアップデート"
+          },
+          "detail": {
+            "en": "Coucou checks GitHub when it opens; Update now installs the new .deb and opens Coucou again.",
+            "zh-Hans": "Coucou 打开时检查 GitHub；“立即更新”安装新的 .deb 并重新打开 Coucou。",
+            "hi": "Coucou खुलते ही GitHub देखता है; अभी अपडेट करें नया .deb इंस्टॉल कर Coucou फिर खोलता है।",
+            "es": "Coucou revisa GitHub al abrirse; Actualizar ahora instala el nuevo .deb y reabre Coucou.",
+            "ar": "يتحقق Coucou من GitHub عند فتحه؛ «التحديث الآن» يثبّت ‎.deb الجديد ويعيد فتح Coucou.",
+            "fr": "Coucou vérifie GitHub à l'ouverture ; Mettre à jour installe le nouveau .deb et rouvre Coucou.",
+            "bn": "Coucou খোলার সময় GitHub দেখে; এখনই আপডেট নতুন .deb ইনস্টল করে Coucou আবার খোলে।",
+            "pt-BR": "O Coucou verifica o GitHub ao abrir; Atualizar agora instala o novo .deb e reabre o Coucou.",
+            "ru": "Coucou проверяет GitHub при запуске; «Обновить» ставит новый .deb и снова открывает Coucou.",
+            "id": "Coucou memeriksa GitHub saat dibuka; Perbarui memasang .deb baru dan membuka Coucou lagi.",
+            "de": "Coucou prüft GitHub beim Start; Jetzt aktualisieren installiert das neue .deb und öffnet Coucou neu.",
+            "tr": "Coucou açılışta GitHub'a bakar; Şimdi güncelle yeni .deb'i kurar ve Coucou'yu yeniden açar.",
+            "ko": "Coucou는 열릴 때 GitHub를 확인하고, 지금 업데이트로 새 .deb를 설치한 뒤 다시 엽니다.",
+            "ja": "Coucou は起動時に GitHub を確認し、「今すぐアップデート」で新しい .deb を入れて再起動します。"
+          }
+        },
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Your island, your size",
+            "zh-Hans": "岛屿大小由你定",
+            "hi": "आपका आइलैंड, आपका आकार",
+            "es": "Tu isla, a tu medida",
+            "ar": "جزيرتك بالحجم الذي تريده",
+            "fr": "Ton île, à ta taille",
+            "bn": "আপনার আইল্যান্ড, আপনার মাপে",
+            "pt-BR": "Sua ilha, do seu tamanho",
+            "ru": "Остров нужного размера",
+            "id": "Pulau sesuai ukuranmu",
+            "de": "Deine Insel, deine Größe",
+            "tr": "Adanız, sizin boyutunuz",
+            "ko": "원하는 크기의 아일랜드",
+            "ja": "アイランドを好きなサイズに"
+          },
+          "detail": {
+            "en": "Five sizes or a grip to drag, transparency, and an island and Flow pill you can move.",
+            "zh-Hans": "五种尺寸或拖动手柄、透明度，岛屿和 Flow 胶囊都可移动。",
+            "hi": "पाँच आकार या खींचने वाला हैंडल, पारदर्शिता, और हिलाए जा सकने वाले आइलैंड व Flow पिल।",
+            "es": "Cinco tamaños o un asa para arrastrar, transparencia, y una isla y píldora de Flow que se mueven.",
+            "ar": "خمسة أحجام أو مقبض للسحب، وشفافية، وجزيرة وحبة Flow يمكن تحريكهما.",
+            "fr": "Cinq tailles ou une poignée, la transparence, et une île et une pilule Flow déplaçables.",
+            "bn": "পাঁচটি আকার বা টানার হাতল, স্বচ্ছতা, আর সরানো যায় এমন আইল্যান্ড ও Flow পিল।",
+            "pt-BR": "Cinco tamanhos ou uma alça para arrastar, transparência, e ilha e pílula do Flow que se movem.",
+            "ru": "Пять размеров или ручка, прозрачность, а остров и пилюлю Flow можно двигать.",
+            "id": "Lima ukuran atau pegangan untuk diseret, transparansi, serta pulau dan pil Flow yang bisa dipindah.",
+            "de": "Fünf Größen oder ein Griff, Transparenz, und Insel und Flow-Pille lassen sich verschieben.",
+            "tr": "Beş boyut ya da sürükleme tutamacı, saydamlık; ada ve Flow hapı taşınabilir.",
+            "ko": "다섯 가지 크기나 드래그 손잡이, 투명도, 움직일 수 있는 아일랜드와 Flow 알약.",
+            "ja": "5 つのサイズかドラッグ用ハンドル、透明度、移動できるアイランドと Flow ピル。"
+          }
+        },
+        {
+          "icon": "bug",
+          "title": {
+            "en": "No more freeze on NVIDIA",
+            "zh-Hans": "NVIDIA 上不再卡死",
+            "hi": "NVIDIA पर अब फ़्रीज़ नहीं",
+            "es": "Se acabó el bloqueo con NVIDIA",
+            "ar": "لا مزيد من التجمّد مع NVIDIA",
+            "fr": "Plus de gel avec NVIDIA",
+            "bn": "NVIDIA-তে আর জমে যাওয়া নেই",
+            "pt-BR": "Sem travar mais com NVIDIA",
+            "ru": "Больше никаких зависаний на NVIDIA",
+            "id": "Tidak macet lagi di NVIDIA",
+            "de": "Kein Einfrieren mehr mit NVIDIA",
+            "tr": "NVIDIA'da artık donma yok",
+            "ko": "NVIDIA에서 더 이상 멈추지 않음",
+            "ja": "NVIDIA でもう固まらない"
+          },
+          "detail": {
+            "en": "Ubuntu 26.04 on GNOME Wayland: no desktop freeze, and global shortcuts work again.",
+            "zh-Hans": "GNOME Wayland 上的 Ubuntu 26.04：桌面不再卡死，全局快捷键恢复可用。",
+            "hi": "GNOME Wayland पर Ubuntu 26.04: डेस्कटॉप फ़्रीज़ नहीं होता, ग्लोबल शॉर्टकट फिर चलते हैं।",
+            "es": "Ubuntu 26.04 con GNOME Wayland: el escritorio ya no se bloquea y los atajos globales funcionan.",
+            "ar": "Ubuntu 26.04 على GNOME Wayland: لا تجمّد لسطح المكتب، والاختصارات العامة تعمل مجددًا.",
+            "fr": "Ubuntu 26.04 sous GNOME Wayland : plus de bureau figé, et les raccourcis globaux remarchent.",
+            "bn": "GNOME Wayland-এ Ubuntu 26.04: ডেস্কটপ আর জমে না, গ্লোবাল শর্টকাট আবার চলে।",
+            "pt-BR": "Ubuntu 26.04 no GNOME Wayland: a área de trabalho não trava e os atalhos globais voltam a funcionar.",
+            "ru": "Ubuntu 26.04 на GNOME Wayland: рабочий стол не зависает, глобальные сочетания снова работают.",
+            "id": "Ubuntu 26.04 di GNOME Wayland: desktop tidak macet, dan pintasan global berfungsi lagi.",
+            "de": "Ubuntu 26.04 unter GNOME Wayland: kein eingefrorener Desktop, globale Kürzel gehen wieder.",
+            "tr": "GNOME Wayland'de Ubuntu 26.04: masaüstü donmuyor, genel kısayollar yine çalışıyor.",
+            "ko": "GNOME Wayland의 Ubuntu 26.04: 데스크톱이 멈추지 않고 전역 단축키가 다시 작동합니다.",
+            "ja": "GNOME Wayland の Ubuntu 26.04：デスクトップが固まらず、グローバルショートカットも復活。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.4",
       "items": [
         {

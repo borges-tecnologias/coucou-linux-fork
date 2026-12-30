@@ -19,7 +19,9 @@ export interface UpdateStatus {
   current: string;
   /** The newest release of this platform, only while it is newer than `current`. */
   latest: { version: string; headline: string | null; pageUrl: string } | null;
-  /** "Update now" installs it here (Windows, installed with setup.exe or the MSI). */
+  /** The newest version on GitHub, newer or not, once a check reached it. */
+  published: string | null;
+  /** "Update now" installs it here (Windows setup.exe or MSI, the Linux .deb). */
   canInstall: boolean;
   phase: UpdatePhase;
   check: UpdateCheck;
@@ -33,6 +35,7 @@ export const NO_UPDATE: UpdateStatus = {
   consent: null,
   current: "",
   latest: null,
+  published: null,
   canInstall: false,
   phase: { kind: "idle" },
   check: "none",
@@ -75,4 +78,29 @@ export function headerLine(headline: string | null | undefined, youHave: string)
 /** Download, check, install: the card shows progress and offers nothing else meanwhile. */
 export function isBusy(phase: UpdatePhase): boolean {
   return phase.kind === "downloading" || phase.kind === "verifying" || phase.kind === "installing";
+}
+
+/**
+ * The answer to "Check now", with both versions: the same on GitHub, or which
+ * one GitHub has. Empty until a check reached GitHub.
+ */
+export function versionsLine(
+  current: string,
+  published: string | null | undefined,
+  /** A check reached GitHub (it may have found no release). */
+  reached: boolean,
+  // Named t so the translation check finds the keys.
+  t: (key: string, vars: Record<string, string>) => string,
+): string {
+  if (!current) return "";
+  if (!published) return reached ? t("You have {current}. No version is published on GitHub yet.", { current }) : "";
+  return published === current
+    ? t("You have {current}, the same version as on GitHub.", { current })
+    : t("You have {current} and GitHub has {published}.", { current, published });
+}
+
+/** The banner in the Coucou window shows once per version: until its × is clicked. */
+export function bannerVersion(status: UpdateStatus, dismissed: string | null): string | null {
+  const v = status.latest?.version ?? null;
+  return v && v !== dismissed ? v : null;
 }

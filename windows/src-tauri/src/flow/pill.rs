@@ -72,6 +72,14 @@ pub struct Pill {
     /// Parks the Windows cursor poll while the pill is hidden.
     poll: (Mutex<bool>, Condvar),
     announce_seq: std::sync::atomic::AtomicU64,
+    /// The page has drawn and said where the pill is (its first `pill_hot`).
+    /// Until then the window stays hidden: shown earlier, it is an opaque
+    /// black 520×170 block while WebKitGTK loads the page.
+    page_ready: AtomicBool,
+    /// Where the user dragged the window (physical top-left), if anywhere.
+    custom: Mutex<Option<(i32, i32)>>,
+    /// The window's position when a drag started.
+    drag_from: Mutex<Option<(i32, i32)>>,
 }
 
 impl Pill {
@@ -147,6 +155,9 @@ pub fn setup(app: &AppHandle) {
         pointer_watch: AtomicBool::new(false),
         poll: (Mutex::new(false), Condvar::new()),
         announce_seq: std::sync::atomic::AtomicU64::new(1),
+        page_ready: AtomicBool::new(false),
+        custom: Mutex::new(None),
+        drag_from: Mutex::new(None),
     });
     app.manage(pill.clone());
     show(app, &pill, false);
@@ -266,6 +277,17 @@ fn show(app: &AppHandle, pill: &Pill, visible: bool) {
             cv.notify_all();
         }
         DesktopMode::Window | DesktopMode::Layer => {
+            if visible && !pill.page_ready.load(Ordering::Relaxed) {
+                // Shown once the page has drawn (set_hot), or after a few
+                // seconds whatever happens, so a page that fails still shows.
+                let later = app.clone();
+                std::thread::spawn(move || {
+                    std::thread::sleep(Duration::from_secs(4));
+                    page_ready(&later);
+                });
+                let _ = app.emit_to(LABEL, "pill-visible", visible);
+                return;
+            }
             let w = win.clone();
             let _ = app.run_on_main_thread(move || {
                 if visible {
@@ -299,11 +321,50 @@ fn monitor(app: &AppHandle, on_cursor: bool) -> Option<tauri::Monitor> {
     app.primary_monitor().ok().flatten()
 }
 
+/// Keeps a `w`×`h` window whose top-left is `at` inside `area` (x, y, width, height).
+fn clamp_into(at: (i32, i32), size: (i32, i32), area: (i32, i32, i32, i32)) -> (i32, i32) {
+    let (ax, ay, aw, ah) = area;
+    let x = at.0.min(ax + aw - size.0).max(ax);
+    let y = at.1.min(ay + ah - size.1).max(ay);
+    (x, y)
+}
+
+/// The display a window at `at` of `size` sits on (its centre), if any.
+fn monitor_at(app: &AppHandle, at: (i32, i32), size: (i32, i32)) -> Option<tauri::Monitor> {
+    let (cx, cy) = (at.0 + size.0 / 2, at.1 + size.1 / 2);
+    app.available_monitors().ok()?.into_iter().find(|m| {
+        let (p, s) = (m.position(), m.size());
+        cx >= p.x && cx < p.x + s.width as i32 && cy >= p.y && cy < p.y + s.height as i32
+    })
+}
+
+fn monitor_area(m: &tauri::Monitor) -> (i32, i32, i32, i32) {
+    (m.position().x, m.position().y, m.size().width as i32, m.size().height as i32)
+}
+
 fn place(app: &AppHandle, pill: &Pill, edge: &str, on_cursor: bool) {
     let Some(win) = window(app) else { return };
     let (lw, lh) = size_for(edge);
     match pill.mode {
         DesktopMode::Poll | DesktopMode::Window => {
+            // Dragged somewhere by the user: there, while that display is connected.
+            let custom = *pill.custom.lock().unwrap();
+            if let Some(at) = custom {
+                let size = win
+                    .outer_size()
+                    .map(|s| (s.width as i32, s.height as i32))
+                    .unwrap_or(((lw).round() as i32, (lh).round() as i32));
+                if let Some(m) = monitor_at(app, at, size) {
+                    let scale = m.scale_factor();
+                    let size = ((lw * scale).round() as i32, (lh * scale).round() as i32);
+                    let (x, y) = clamp_into(at, size, monitor_area(&m));
+                    #[cfg(target_os = "linux")]
+                    let _ = win.set_resizable(true);
+                    let _ = win.set_size(PhysicalSize::new(size.0 as u32, size.1 as u32));
+                    let _ = win.set_position(PhysicalPosition::new(x, y));
+                    return;
+                }
+            }
             let Some(m) = monitor(app, on_cursor) else { return };
             let scale = m.scale_factor();
             let wa = m.work_area();
@@ -334,8 +395,90 @@ fn place(app: &AppHandle, pill: &Pill, edge: &str, on_cursor: bool) {
     }
 }
 
+/// The page has drawn: a pill waiting to show now shows.
+fn page_ready(app: &AppHandle) {
+    let Some(pill) = get(app) else { return };
+    if pill.page_ready.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    if pill.shown.load(Ordering::Relaxed) {
+        show(app, &pill, true);
+    }
+}
+
+/// Where the user dragged the pill last time (from the preferences).
+pub fn restore_position(app: &AppHandle, at: Option<(i32, i32)>) {
+    if let Some(pill) = get(app) {
+        *pill.custom.lock().unwrap() = at;
+    }
+}
+
+/// Back to the edge chosen in the preferences.
+pub fn forget_position(app: &AppHandle) {
+    if let Some(pill) = get(app) {
+        *pill.custom.lock().unwrap() = None;
+    }
+}
+
+/// Puts the pill where it belongs now (after its position was forgotten).
+pub fn replace(app: &AppHandle) {
+    let Some(pill) = get(app) else { return };
+    if pill.shown.load(Ordering::Relaxed) {
+        let edge = pill.state.lock().unwrap().edge.clone();
+        place(app, &pill, &edge, false);
+    }
+}
+
+/// A press on the pill started a drag: the window follows the pointer until
+/// it is let go, and stays there (kept in the preferences). False where the
+/// window can't be moved by Coucou (a layer-shell surface is anchored by the
+/// compositor).
+pub fn drag_start(app: &AppHandle) -> bool {
+    let Some(pill) = get(app) else { return false };
+    if !matches!(pill.mode, DesktopMode::Window | DesktopMode::Poll) {
+        return false;
+    }
+    let Some(win) = window(app) else { return false };
+    let Ok(from) = win.outer_position() else { return false };
+    if pill.drag_from.lock().unwrap().replace((from.x, from.y)).is_some() {
+        return true; // Already following.
+    }
+    let (mover, moving) = (win.clone(), app.clone());
+    let done = app.clone();
+    platform::follow_pointer(
+        app,
+        &win,
+        move |dx, dy| {
+            let at = (from.x + dx.round() as i32, from.y + dy.round() as i32);
+            let size = mover.outer_size().map(|s| (s.width as i32, s.height as i32)).unwrap_or((0, 0));
+            let (x, y) = match monitor_at(&moving, at, size) {
+                Some(m) => clamp_into(at, size, monitor_area(&m)),
+                None => at,
+            };
+            let _ = mover.set_position(PhysicalPosition::new(x, y));
+        },
+        move || drag_end(&done),
+    );
+    true
+}
+
+/// The drag ended: where the window is now, kept for next time.
+fn drag_end(app: &AppHandle) {
+    let Some(pill) = get(app) else { return };
+    pill.drag_from.lock().unwrap().take();
+    let Some(at) = window(app).and_then(|w| w.outer_position().ok()) else { return };
+    let at = (at.x, at.y);
+    *pill.custom.lock().unwrap() = Some(at);
+    if let Some(flow) = app.try_state::<Arc<super::Flow>>() {
+        let mut store = flow.store.lock().unwrap();
+        store.prefs.pill_position = Some(at);
+        store.save_prefs();
+    }
+}
+
 /// The page tells where the pill and its bubble are, in window-logical pixels.
 pub fn set_hot(app: &AppHandle, rects: Vec<(f64, f64, f64, f64)>) {
+    page_ready(app);
     let Some(pill) = get(app) else { return };
     *pill.hot.lock().unwrap() = rects.clone();
     if pill.mode != DesktopMode::Poll {
@@ -441,5 +584,16 @@ mod tests {
         assert_eq!(size_for("bottom-right"), BOTTOM);
         assert_eq!(size_for("left"), SIDE);
         assert_eq!(size_for("right"), SIDE);
+    }
+
+    #[test]
+    fn a_dragged_pill_stays_whole_on_its_display() {
+        let area = (0, 0, 3440, 1440);
+        // Anywhere inside: as dropped.
+        assert_eq!(clamp_into((100, 200), (520, 170), area), (100, 200));
+        // Past the right or bottom edge: pulled back in.
+        assert_eq!(clamp_into((3300, 1400), (520, 170), area), (2920, 1270));
+        // Past the left or top edge, on a second display to the right.
+        assert_eq!(clamp_into((3400, -50), (520, 170), (3440, 0, 1920, 1080)), (3440, 0));
     }
 }

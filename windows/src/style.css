@@ -74,10 +74,48 @@ body {
   position: absolute;
   top: 0;
   left: 50%;
-  background: #000;
+  background: var(--island-bg, #000);
   border-radius: 0 0 14px 14px;
   overflow: visible;
   will-change: width, height, transform;
+}
+
+/* The grip at the open island's bottom-right corner (resize; double-click: 100%). */
+#island-grip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 50;
+  opacity: 0.35;
+  background:
+    linear-gradient(135deg, transparent 0 55%, #fff 55% 62%, transparent 62% 72%, #fff 72% 79%, transparent 79%);
+  border-radius: 0 0 10px 0;
+  transition: opacity 0.15s;
+}
+
+#island-grip:hover {
+  opacity: 0.8;
+}
+
+/* The grip at the open island's bottom-left corner (move; double-click: top centre). */
+#island-move {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  width: 14px;
+  height: 14px;
+  cursor: move;
+  z-index: 50;
+  opacity: 0.35;
+  background: radial-gradient(circle, #fff 1.2px, transparent 1.6px) 0 0 / 5px 5px;
+  transition: opacity 0.15s;
+}
+
+#island-move:hover {
+  opacity: 0.8;
 }
 
 #island-clip {

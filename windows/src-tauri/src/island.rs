@@ -5,7 +5,7 @@
 // centre of the main display inside a borderless, transparent, always-on-top
 // window that never takes focus.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
@@ -35,6 +35,72 @@ const FAR_PERIOD_MS: u64 = 50;
 /// Whether a cursor at window-logical (x, y) is near a window of `size`.
 fn is_near(x: f64, y: f64, size: (f64, f64)) -> bool {
     x >= -NEAR_ZONE && x <= size.0 + NEAR_ZONE && y >= -NEAR_ZONE && y <= size.1 + NEAR_ZONE
+}
+
+/// How big the island is drawn, 1.0 being its designed size: the window grows
+/// by this factor and the page is zoomed by it, so CSS px × zoom = window px.
+/// Settings → General → Island size, or the grip at the open island's corner.
+static ZOOM_BITS: AtomicU64 = AtomicU64::new(0x3FF0_0000_0000_0000); // 1.0
+pub const ZOOM_MIN: f64 = 0.75;
+pub const ZOOM_MAX: f64 = 2.5;
+
+pub fn clamp_zoom(z: f64) -> f64 {
+    if z.is_finite() && z > 0.0 { z.clamp(ZOOM_MIN, ZOOM_MAX) } else { 1.0 }
+}
+
+pub fn zoom() -> f64 {
+    f64::from_bits(ZOOM_BITS.load(Ordering::Relaxed))
+}
+
+/// Sets the island's size factor; true when it changed.
+pub fn set_zoom_factor(z: f64) -> bool {
+    let z = clamp_zoom(z);
+    let before = f64::from_bits(ZOOM_BITS.swap(z.to_bits(), Ordering::Relaxed));
+    (before - z).abs() > 1e-6
+}
+
+/// Where the user dragged the island on its display: the middle of its top
+/// edge, in logical px from the display's top-left corner. None: top centre.
+static POSITION: Mutex<Option<(f64, f64)>> = Mutex::new(None);
+
+pub fn set_position_pref(at: Option<(f64, f64)>) {
+    *POSITION.lock().unwrap() = at.filter(|(x, y)| x.is_finite() && y.is_finite());
+}
+
+/// The island can be moved where Coucou places its own window (not on a
+/// layer-shell surface, which the compositor anchors to the top edge).
+pub fn movable() -> bool {
+    !platform::is_layer_surface()
+}
+
+/// The window's top-left for a `pw`×`ph` window: top centre, or where the
+/// user put it, kept whole on the display (`mx`, `my`, `mw`, `mh`, physical).
+fn window_origin(
+    at: Option<(f64, f64)>,
+    scale: f64,
+    (pw, ph): (i32, i32),
+    (mx, my, mw, mh): (i32, i32, i32, i32),
+    inset: i32,
+) -> (i32, i32) {
+    match at {
+        Some((cx, top)) => {
+            let x = mx + (cx * scale).round() as i32 - pw / 2;
+            let y = my + (top * scale).round() as i32;
+            (x.min(mx + mw - pw).max(mx), y.min(my + mh - ph).max(my))
+        }
+        None => (mx + (mw - pw) / 2, my + inset),
+    }
+}
+
+/// A window whose top-left is `(x, y)` and width `pw` → the position kept:
+/// the middle of its top edge, logical, from the display's corner.
+pub fn position_of(x: i32, y: i32, pw: i32, scale: f64, (mx, my): (i32, i32)) -> (f64, f64) {
+    (((x - mx) as f64 + pw as f64 / 2.0) / scale, (y - my) as f64 / scale)
+}
+
+/// The island's shape in the page's CSS px → the window's logical px.
+pub fn scale_rect(r: IslandRect, z: f64) -> IslandRect {
+    IslandRect { x: r.x * z, y: r.y * z, w: r.w * z, h: r.h * z }
 }
 
 /// Margin around the island that still counts as "on the island", in logical px.
@@ -360,6 +426,30 @@ mod zoom_tests {
     }
 
     #[test]
+    fn a_moved_island_stays_whole_on_its_display() {
+        let display = (0, 0, 3440, 1440);
+        // Not moved: top centre, under a top panel.
+        assert_eq!(window_origin(None, 1.0, (720, 320), display, 32), (1360, 32));
+        // Moved: its top edge's middle where it was left.
+        assert_eq!(window_origin(Some((500.0, 900.0)), 1.0, (720, 320), display, 32), (140, 900));
+        // Past an edge, or on a 2× display: pulled back in, scaled.
+        assert_eq!(window_origin(Some((3400.0, 1400.0)), 1.0, (720, 320), display, 0), (2720, 1120));
+        assert_eq!(window_origin(Some((100.0, 50.0)), 2.0, (1440, 640), (3440, 0, 3840, 2160), 0), (3440, 100));
+        // And back: what is kept is the same point.
+        assert_eq!(position_of(140, 900, 720, 1.0, (0, 0)), (500.0, 900.0));
+    }
+
+    #[test]
+    fn the_island_size_factor_stays_in_range() {
+        assert_eq!(clamp_zoom(1.5), 1.5);
+        assert_eq!(clamp_zoom(9.0), ZOOM_MAX);
+        assert_eq!(clamp_zoom(0.1), ZOOM_MIN);
+        assert_eq!(clamp_zoom(f64::NAN), 1.0);
+        let r = scale_rect(IslandRect { x: 10.0, y: 0.0, w: 300.0, h: 40.0 }, 2.0);
+        assert_eq!((r.x, r.y, r.w, r.h), (20.0, 0.0, 600.0, 80.0));
+    }
+
+    #[test]
     fn a_closed_island_stays_inside_the_panel() {
         assert_eq!(clamp_collapsed((160.0, 26.0)), (160.0, 26.0));
         assert_eq!(clamp_collapsed((5000.0, 900.0)), (PANEL_W, PANEL_H));
@@ -450,10 +540,18 @@ pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: Option<(f64, f64)>
     let ms = *m.size();
 
     let (lw, lh) = collapsed.map(clamp_collapsed).unwrap_or((PANEL_W, PANEL_H));
+    let z = zoom();
+    let (lw, lh) = (lw * z, lh * z);
     let pw = (lw * scale).round().max(1.0) as u32;
     let ph = (lh * scale).round().max(1.0) as u32;
-    let x = mp.x + (ms.width as i32 - pw as i32) / 2;
-    let y = mp.y + top_inset(&m);
+    let at = if movable() { *POSITION.lock().unwrap() } else { None };
+    let (x, y) = window_origin(
+        at,
+        scale,
+        (pw as i32, ph as i32),
+        (mp.x, mp.y, ms.width as i32, ms.height as i32),
+        top_inset(&m),
+    );
 
     // GTK never sizes a non-resizable window below its natural size (200 px
     // here), so on Linux the 6 px wake strip would stay a 200 px block. tao
@@ -626,7 +724,8 @@ pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
                     continue;
                 }
                 far = !near;
-                let _ = win.emit("cursor", CursorPayload { x, y });
+                let z = zoom();
+                let _ = win.emit("cursor", CursorPayload { x: x / z, y: y / z });
             }
         }
     });
@@ -663,7 +762,8 @@ pub fn refresh_click_through(app: &AppHandle, gate: &PollGate) {
         // window": if the window ever fails to shrink, the rest of it must not
         // swallow clicks meant for whatever sits under the top of the screen.
         let (w, h) = clamp_collapsed(*gate.collapsed_size.lock().unwrap());
-        Some((0.0, 0.0, w, h))
+        let z = zoom();
+        Some((0.0, 0.0, w * z, h * z))
     } else {
         let r = *gate.rect.lock().unwrap();
         if r.w <= 0.0 {

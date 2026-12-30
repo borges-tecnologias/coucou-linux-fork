@@ -226,7 +226,7 @@ Windows e Linux são lançados juntos, com as tags `windows-v*` e `linux-v*`. O 
 
 | Windows e Linux | Data | Destaques |
 |---------|------|------------|
-| 0.8.4 · Linux (correções para Ubuntu 26.04) | 18 dez 2026 | Tamanho da ilha (5 tamanhos ou uma alça para arrastar), transparência e posição, uma pílula do Flow que pode ser movida, sem bloco preto na abertura, sem mais congelar a área de trabalho com NVIDIA (o renderizador DMA-BUF do WebKit vazava fences da GPU), atalhos globais e o segurar-para-falar do Flow no GNOME Wayland (`fr.louisraille.coucou.desktop` para o portal), o npm install do brain a partir do AppImage, Spotify aberto com o seu próprio ambiente |
+| 0.8.5 · [Linux](https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.5) (correções para Ubuntu 26.04) | 30 dez 2026 | Atualização com um clique a partir deste fork (Ajustes → Atualizações e uma faixa na janela), tamanho da ilha (5 tamanhos ou uma alça para arrastar), transparência e posição, uma pílula do Flow que pode ser movida, sem bloco preto na abertura, sem mais congelar a área de trabalho com NVIDIA (o renderizador DMA-BUF do WebKit vazava fences da GPU), atalhos globais e o segurar-para-falar do Flow no GNOME Wayland (`fr.louisraille.coucou.desktop` para o portal), o npm install do brain a partir do AppImage, Spotify aberto com o seu próprio ambiente |
 | 0.8.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4) | 15 dez 2026 | A memória não gasta mais seu limite do Claude sem pedir, Conectar o Claude Code no Windows, um Grafo legível |
 | 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | 10 dez 2026 | O Grafo aparece em qualquer placa de vídeo, profundidade de leitura da Memória, Conectar o Claude Code corrigido |
 | 0.8.2 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2) | 10 dez 2026 | Ajustes › Celular organizado como no Mac |
@@ -335,10 +335,11 @@ O **Coucou para Linux 0.6.0** saiu (x86_64): [AppImage](https://github.com/Louis
 - **Debian / Ubuntu**: `sudo apt install ./Coucou-Linux-*.deb`
 - **Fedora / openSUSE**: `sudo dnf install ./Coucou-Linux-*.rpm`
 
-**Ubuntu 26.04 / GNOME no Wayland** — compile o .deb você mesmo a partir de `windows/`
-(`npm install`, depois `npm run tauri build -- --bundles deb`; o pacote fica em
-`windows/target/release/bundle/deb/`) e instale com
-`sudo apt install ./coucou-linux-0.8.4_amd64.deb`. Na primeira abertura o GNOME mostra
+**Ubuntu 26.04 / GNOME no Wayland** — baixe o
+[`coucou-linux-0.8.5_amd64.deb`](https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.5)
+da Release (ou compile a partir de `windows/`: `npm install`, depois
+`npm run tauri build -- --bundles deb`) e instale com
+`sudo apt install ./coucou-linux-0.8.5_amd64.deb`. Depois disso o próprio Coucou se atualiza. Na primeira abertura o GNOME mostra
 sua própria janela para confirmar os atalhos globais do Coucou (e a tecla de
 segurar-para-falar do Flow): aceite. Depois você muda essas teclas em **Configurações → Teclado → Ver e
 personalizar atalhos → Aplicativos → Coucou**. Se você recusou uma vez, abra o Coucou
@@ -354,6 +355,16 @@ canto inferior esquerdo para mover a ilha para qualquer lugar da tela; clique du
 neles para devolvê-la ao topo central. **A pílula do Flow** na parte de baixo
 da tela pode ser arrastada para qualquer lugar; um clique duplo a devolve
 à borda.
+
+**Atualizações** — o Coucou consulta as Releases de `borges-tecnologias/coucou-linux-fork`
+ao abrir (e a cada 6 horas) e compara com a versão instalada. Uma versão nova aparece
+numa faixa no topo da janela do Coucou (o × esconde a faixa para aquela versão) e no
+cartão da ilha. Em Ajustes → Geral → Atualizações, **Verificar agora** sempre mostra as
+duas versões, e, com o .deb instalado, **Atualizar agora** baixa o `.deb` da Release,
+confere o SHA-256 que o GitHub calculou, instala com `pkexec apt-get` (o GNOME pede a
+sua senha) e abre o Coucou de novo. **Para lançar uma versão**, publique uma Release com
+a tag `vX.Y.Z` e anexe o `.deb` (ex.: `coucou-linux-0.8.5_amd64.deb`); o GitHub já anexa
+o código-fonte sozinho. Sem a Release, ninguém é avisado.
 
 **NVIDIA** — com o driver da NVIDIA, o Coucou desliga o renderizador DMA-BUF do WebKitGTK
 (`WEBKIT_DISABLE_DMABUF_RENDERER=1`): ele vazava um descritor de fence da GPU a cada

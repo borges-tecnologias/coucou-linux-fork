@@ -648,6 +648,53 @@ pub fn is_layer_surface() -> bool {
     LAYER_SURFACE.load(Ordering::Relaxed)
 }
 
+/// Follows the pointer while the left button is held, from a press on `win`:
+/// `on_move(dx, dy)` gets how far it went since then, in physical pixels,
+/// about 60 times a second, and `on_end` runs once it is let go. A webview's
+/// own screen coordinates aren't to be trusted while the page is zoomed and
+/// the window moves under the pointer, so GTK's pointer is read instead (on
+/// GNOME the island and the pill are X11 windows, where it is known anywhere).
+pub fn follow_pointer(
+    app: &AppHandle,
+    win: &WebviewWindow,
+    on_move: impl Fn(f64, f64) + Send + 'static,
+    on_end: impl FnOnce() + Send + 'static,
+) {
+    let win = win.clone();
+    let _ = app.run_on_main_thread(move || {
+        let Ok(gw) = win.gtk_window() else { return on_end() };
+        let Some(pointer) = gtk::gdk::Display::default().and_then(|d| d.default_seat()).and_then(|s| s.pointer())
+        else {
+            return on_end();
+        };
+        let scale = gw.scale_factor().max(1) as f64;
+        let (_, x0, y0) = pointer.position();
+        let gdk_window = gw.window();
+        let mut on_end = Some(on_end);
+        let started = std::time::Instant::now();
+        gtk::glib::timeout_add_local(std::time::Duration::from_millis(16), move || {
+            let (_, x, y) = pointer.position();
+            // The button as the window sees it; a press only just made may not
+            // be reported yet, so the first moments always count as held.
+            let held = gdk_window
+                .as_ref()
+                .map(|w| {
+                    let (_, _, _, mask) = w.device_position(&pointer);
+                    mask.contains(gtk::gdk::ModifierType::BUTTON1_MASK)
+                })
+                .unwrap_or(false);
+            if !held && started.elapsed() > std::time::Duration::from_millis(150) {
+                if let Some(end) = on_end.take() {
+                    end();
+                }
+                return gtk::glib::ControlFlow::Break;
+            }
+            on_move((x - x0) as f64 * scale, (y - y0) as f64 * scale);
+            gtk::glib::ControlFlow::Continue
+        });
+    });
+}
+
 /// The input region last asked for, re-applied whenever the window is mapped:
 /// GTK resets it to the whole window on map. Until the page reports the island
 /// shape it is empty, so nothing takes the mouse.
@@ -833,7 +880,10 @@ fn watch_global_pointer(win: &WebviewWindow) {
             if last.replace((x, y)) != (x, y) {
                 let _ = win.emit(
                     "cursor-global",
-                    crate::island::CursorPayload { x: x as f64, y: y as f64 },
+                    crate::island::CursorPayload {
+                        x: x as f64 / crate::island::zoom(),
+                        y: y as f64 / crate::island::zoom(),
+                    },
                 );
             }
         }

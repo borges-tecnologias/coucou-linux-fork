@@ -239,6 +239,8 @@ export const FlowBridge = {
   pillState: () => call<PillState>("pill_state"),
   pillHot: (rects: [number, number, number, number][]) => call<void>("pill_hot", { rects }),
   pillHover: (inside: boolean) => call<void>("pill_hover", { inside }),
+  pillDragStart: () => call<boolean>("pill_drag_start"),
+  pillResetPosition: () => call<void>("pill_reset_position"),
   pillAction: (action: string, id?: number) => call<void>("pill_action", { action, id: id ?? null }),
   /** The pill has said what « OK Coucou » answered. */
   voiceDone: (id: number) => call<void>("voice_done", { id, text: null }),

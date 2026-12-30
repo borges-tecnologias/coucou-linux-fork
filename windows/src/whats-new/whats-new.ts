@@ -185,8 +185,9 @@ export function showsUpdateHint(waiting: boolean, state: BotStateName, pending: 
 }
 
 /** The release page of this version, for "All changes". */
-export function releasePage(platform: "windows" | "linux", version: string): string {
-  return `https://github.com/Louis-CFM/coucou/releases/tag/${platform}-v${encodeURIComponent(version)}`;
+export function releasePage(_platform: "windows" | "linux", version: string): string {
+  // This fork's releases are tagged vX.Y.Z for every platform.
+  return `https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v${encodeURIComponent(version)}`;
 }
 
 /** Buy Mochi a coffee: the same Stripe link as the Coucou page (docs/index.html). */

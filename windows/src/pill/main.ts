@@ -360,6 +360,63 @@ document.addEventListener("pointermove", (e) => {
 });
 document.addEventListener("pointerleave", () => setHovered(false));
 
+// ── Moving the pill ───────────────────────────────────────────────────────────
+//
+// Press on the pill (not on one of its buttons) and drag: Rust moves the
+// window with the pointer until it is let go, and keeps the spot, also after
+// a restart. A double click puts it back on its edge.
+
+const DRAG_THRESHOLD = 4;
+let press: { x: number; y: number; id: number } | null = null;
+let dragging = false;
+/** The click that follows the release of a drag is swallowed. */
+let justDragged = false;
+
+function onDragTarget(target: EventTarget | null): boolean {
+  const node = target as HTMLElement | null;
+  if (!capsule || !node || !capsule.contains(node)) return false;
+  return !node.closest("button, .pbtn, a, input");
+}
+
+document.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 || !onDragTarget(e.target)) return;
+  press = { x: e.screenX, y: e.screenY, id: e.pointerId };
+  dragging = false;
+});
+
+document.addEventListener("pointermove", (e) => {
+  if (!press || dragging || e.pointerId !== press.id) return;
+  if (Math.hypot(e.screenX - press.x, e.screenY - press.y) < DRAG_THRESHOLD) return;
+  dragging = true;
+  void FlowBridge.pillDragStart();
+});
+
+function endDrag() {
+  if (dragging) {
+    justDragged = true;
+    setTimeout(() => (justDragged = false), 0);
+  }
+  press = null;
+  dragging = false;
+}
+
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+// A drag is not a click on what lies under the pointer when it ends.
+document.addEventListener(
+  "click",
+  (e) => {
+    if (justDragged) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  },
+  true,
+);
+document.addEventListener("dblclick", (e) => {
+  if (onDragTarget(e.target)) void FlowBridge.pillResetPosition();
+});
+
 function distanceTo(elm: HTMLElement, x: number, y: number): number {
   const r = elm.getBoundingClientRect();
   const dx = Math.max(r.left - x, 0, x - r.right);

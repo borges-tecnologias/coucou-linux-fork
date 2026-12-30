@@ -29,25 +29,20 @@ use tauri::{AppHandle, Emitter};
 use crate::i18n::t;
 use crate::island::WINDOW_LABEL;
 
-pub const RELEASES_URL: &str = "https://api.github.com/repos/Louis-CFM/coucou/releases?per_page=30";
+/// This fork's releases (borges-tecnologias/coucou-linux-fork), not the original project's.
+pub const RELEASES_URL: &str = "https://api.github.com/repos/borges-tecnologias/coucou-linux-fork/releases?per_page=30";
 /// Where "What's new" goes when no release is known.
-pub const RELEASES_PAGE: &str = "https://github.com/Louis-CFM/coucou/releases";
+pub const RELEASES_PAGE: &str = "https://github.com/borges-tecnologias/coucou-linux-fork/releases";
 
-/// This platform's release tags: `windows-vX.Y.Z` / `linux-vX.Y.Z`. Never the
-/// rolling `windows-latest` / `linux-latest`, nor the Mac's `v…` or Android's.
-#[cfg(windows)]
-pub const TAG_PREFIX: &str = "windows-v";
-#[cfg(not(windows))]
-pub const TAG_PREFIX: &str = "linux-v";
+/// The fork's release tags: `vX.Y.Z`, the .deb and the source code attached.
+pub const TAG_PREFIX: &str = "v";
 
 /// Once allowed, a look every 6 hours (GitHub allows 60 unauthenticated calls an hour).
 pub const CHECK_INTERVAL: i64 = 6 * 3600;
 /// "Later", or the card shown once: that version stays quiet for a day. A newer one shows at once.
 pub const SNOOZE: i64 = 24 * 3600;
-/// The question comes back a day later at most when it was left unanswered.
-pub const ASK_AGAIN: i64 = 24 * 3600;
 /// The first look, after launch: never on top of the greeting.
-const FIRST_TICK: Duration = Duration::from_secs(30);
+const FIRST_TICK: Duration = Duration::from_secs(8);
 /// How often the schedule is looked at; GitHub is only called when `should_check` says so.
 const TICK: Duration = Duration::from_secs(3600);
 /// An installer bigger than this is not Coucou's (0.5.0's .msi is 14 MB).
@@ -193,6 +188,8 @@ pub enum InstallKind {
     Setup,
     /// The per-machine .msi (WiX): Program Files\Coucou.
     Msi,
+    /// The .deb, installed by dpkg as /usr/bin/coucou.
+    Deb,
     /// Anything else — the portable exe, a build, Linux: the release page only.
     Manual,
 }
@@ -228,11 +225,26 @@ pub fn asset_name(kind: InstallKind, version: &str) -> Option<String> {
     match kind {
         InstallKind::Setup => Some(format!("Coucou-Windows-{version}-setup.exe")),
         InstallKind::Msi => Some(format!("Coucou-Windows-{version}.msi")),
-        InstallKind::Manual => None,
+        InstallKind::Deb | InstallKind::Manual => None,
     }
 }
 
+/// The .deb's Debian architecture for this build.
+fn deb_arch() -> &'static str {
+    if cfg!(target_arch = "aarch64") { "arm64" } else { "amd64" }
+}
+
+/// Any `…{version}_{arch}.deb` (`coucou-linux-0.8.5_amd64.deb`, Tauri's `Coucou_0.8.5_amd64.deb`).
+fn is_deb_for(name: &str, version: &str, arch: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    name.strip_suffix(&format!("{version}_{arch}.deb"))
+        .is_some_and(|stem| stem.is_empty() || stem.ends_with(['-', '_']))
+}
+
 pub fn pick_asset(release: &Release, kind: InstallKind) -> Option<&Asset> {
+    if kind == InstallKind::Deb {
+        return release.assets.iter().find(|a| is_deb_for(&a.name, &release.version, deb_arch()) && allowed_url(&a.url));
+    }
     let name = asset_name(kind, &release.version)?;
     release.assets.iter().find(|a| a.name == name && allowed_url(&a.url))
 }
@@ -254,6 +266,11 @@ pub fn installer_command(kind: InstallKind, file: &Path, system_root: Option<&st
             };
             Some((msiexec, vec!["/i".into(), file_arg, "/passive".into(), "AUTOLAUNCHAPP=True".into()]))
         }
+        // GNOME's password dialog (polkit), then apt installs it with its dependencies.
+        InstallKind::Deb => Some((
+            PathBuf::from("/usr/bin/pkexec"),
+            vec!["/usr/bin/apt-get".into(), "install".into(), "-y".into(), "--allow-downgrades".into(), file_arg],
+        )),
         InstallKind::Manual => None,
     }
 }
@@ -267,10 +284,6 @@ fn due(last: Option<i64>, now: i64, interval: i64) -> bool {
 
 pub fn should_check(last: Option<i64>, now: i64) -> bool {
     due(last, now, CHECK_INTERVAL)
-}
-
-pub fn should_ask(asked_at: Option<i64>, now: i64) -> bool {
-    due(asked_at, now, ASK_AGAIN)
 }
 
 /// Whether Mochi says "Coucou X is out": newer than what runs, and not shown
@@ -330,7 +343,9 @@ pub struct Status {
     consent: Option<bool>,
     current: String,
     latest: Option<LatestView>,
-    /// "Update now" can install it here (Windows, setup.exe or MSI install).
+    /// The newest version published on GitHub, once a check reached it.
+    published: Option<String>,
+    /// "Update now" can install it here (Windows setup.exe or MSI, the Linux .deb).
     can_install: bool,
     phase: Phase,
     check: CheckState,
@@ -340,6 +355,8 @@ pub struct Status {
 struct Inner {
     prefs: Prefs,
     latest: Option<Release>,
+    /// The newest version on GitHub, newer or not, for "You have X, GitHub has Y".
+    published: Option<String>,
     phase: Phase,
     check: CheckState,
 }
@@ -353,7 +370,7 @@ impl Inner {
 fn state() -> MutexGuard<'static, Inner> {
     static S: OnceLock<Mutex<Inner>> = OnceLock::new();
     S.get_or_init(|| {
-        Mutex::new(Inner { prefs: load_prefs(), latest: None, phase: Phase::Idle, check: CheckState::None })
+        Mutex::new(Inner { prefs: load_prefs(), latest: None, published: None, phase: Phase::Idle, check: CheckState::None })
     })
     .lock()
     .unwrap_or_else(PoisonError::into_inner)
@@ -400,10 +417,14 @@ pub fn this_install() -> InstallKind {
             ["ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"].iter().filter_map(|k| env(k)).collect();
         install_kind(&exe.to_string_lossy(), has_uninstaller, env("LOCALAPPDATA").as_deref(), &program_files)
     }
-    // Linux: AppImage, .deb, .rpm and the Arch package update the way they were installed.
+    // Linux: the .deb updates itself; AppImage, .rpm and the Arch package the way they were installed.
     #[cfg(not(windows))]
     {
-        InstallKind::Manual
+        let from_deb = std::env::current_exe().is_ok_and(|e| e == Path::new("/usr/bin/coucou"))
+            && Path::new("/var/lib/dpkg/info/coucou.list").is_file()
+            && Path::new("/usr/bin/pkexec").is_file()
+            && Path::new("/usr/bin/apt-get").is_file();
+        if from_deb { InstallKind::Deb } else { InstallKind::Manual }
     }
 }
 
@@ -423,6 +444,7 @@ pub fn status() -> Status {
             headline: r.headline.clone(),
             page_url: r.page_url.clone(),
         }),
+        published: s.published.clone(),
         can_install: can_install(latest),
         phase: s.phase.clone(),
         check: s.check,
@@ -471,15 +493,15 @@ async fn tick(app: &AppHandle, launch: bool) {
     if crate::integrations::PAUSED.load(std::sync::atomic::Ordering::Relaxed) {
         return;
     }
-    let (consent, asked_at, last_check) = {
+    let (consent, last_check) = {
         let s = state();
-        (s.prefs.consent, s.prefs.asked_at, s.prefs.last_check)
+        (s.prefs.consent, s.prefs.last_check)
     };
+    // Checked at every launch unless turned off in Settings (None: never answered).
     match consent {
-        None if should_ask(asked_at, now()) => offer(app, "ask"),
-        Some(true) if launch || should_check(last_check, now()) => check(app, false).await,
-        Some(true) => announce_if_due(app),
-        _ => {}
+        Some(false) => {}
+        _ if launch || should_check(last_check, now()) => check(app, false).await,
+        _ => announce_if_due(app),
     }
 }
 
@@ -550,6 +572,9 @@ pub async fn check(app: &AppHandle, manual: bool) {
         let mut s = state();
         s.prefs.last_check = Some(now());
         save_prefs(&s.prefs);
+        if let Ok(found) = &result {
+            s.published = found.as_ref().map(|r| r.version.clone());
+        }
         match result {
             Err(err) => {
                 crate::log::line(format!("update: GitHub unreachable: {err}"));
@@ -659,10 +684,56 @@ async fn run(app: &AppHandle, release: &Release, kind: InstallKind) -> Result<()
     let system_root = std::env::var("SystemRoot").ok();
     let (program, args) = installer_command(kind, &path, system_root.as_deref())
         .ok_or_else(|| t("The download failed. Try again, or get the new version on GitHub."))?;
+    if kind == InstallKind::Deb {
+        set_phase(app, Phase::Installing);
+        return install_deb(program, args, &dir).await;
+    }
     std::process::Command::new(program).args(args).spawn().map_err(|err| {
         crate::log::line(format!("update: could not start the installer: {err}"));
         t("Windows blocked the installer. Get the new version from its release page instead.")
     })?;
+    Ok(())
+}
+
+/// Runs pkexec apt-get and waits for it; on success a small shell waits for this
+/// Coucou to quit (the single-instance lock) and starts the new one.
+async fn install_deb(program: PathBuf, args: Vec<String>, dir: &Path) -> Result<(), String> {
+    let mut cmd = std::process::Command::new(program);
+    cmd.args(args);
+    crate::platform::no_console(&mut cmd);
+    let status = tauri::async_runtime::spawn_blocking(move || cmd.status())
+        .await
+        .map_err(|e| e.to_string())
+        .and_then(|r| r.map_err(|e| e.to_string()));
+    let _ = std::fs::remove_dir_all(dir);
+    match status {
+        Ok(s) if s.success() => {}
+        // pkexec: 126 the password dialog was dismissed, 127 not authorized.
+        Ok(s) if matches!(s.code(), Some(126 | 127)) => {
+            return Err(t("The update was cancelled: the password was not given. Nothing was installed."));
+        }
+        Ok(s) => {
+            crate::log::line(format!("update: apt-get ended with {s}"));
+            return Err(t("apt could not install the new version. Get it from its release page instead."));
+        }
+        Err(err) => {
+            crate::log::line(format!("update: could not start pkexec: {err}"));
+            return Err(t("apt could not install the new version. Get it from its release page instead."));
+        }
+    }
+    let mut relaunch = std::process::Command::new("/bin/sh");
+    relaunch.args([
+        "-c",
+        r#"while kill -0 "$1" 2>/dev/null; do sleep 0.3; done; exec /usr/bin/coucou"#,
+        "sh",
+        &std::process::id().to_string(),
+    ]);
+    crate::platform::no_console(&mut relaunch);
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut relaunch, 0);
+    if let Err(err) = relaunch.spawn() {
+        crate::log::line(format!("update: installed, but could not start Coucou again: {err}"));
+    }
     Ok(())
 }
 
@@ -985,15 +1056,12 @@ mod tests {
     }
 
     #[test]
-    fn checks_every_six_hours_and_asks_again_after_a_day() {
+    fn checks_every_six_hours() {
         let now = 1_000_000;
         assert!(should_check(None, now));
         assert!(!should_check(Some(now - CHECK_INTERVAL + 1), now));
         assert!(should_check(Some(now - CHECK_INTERVAL), now));
         assert!(should_check(Some(now + 60), now)); // clock set back
-        assert!(should_ask(None, now));
-        assert!(!should_ask(Some(now - 3600), now));
-        assert!(should_ask(Some(now - ASK_AGAIN), now));
     }
 
     #[test]
@@ -1020,5 +1088,43 @@ mod tests {
         }).unwrap()).unwrap();
         assert_eq!(round.snoozed_version.as_deref(), Some("0.6.0"));
         assert_eq!(round.asked_at, Some(7));
+    }
+
+    #[test]
+    fn the_fork_tags_its_releases_vxyz() {
+        assert_eq!(version_from_tag("v0.8.5", TAG_PREFIX).as_deref(), Some("0.8.5"));
+        assert_eq!(version_from_tag("linux-v0.8.5", TAG_PREFIX), None);
+        assert_eq!(version_from_tag("v0.8.5-beta", TAG_PREFIX), None);
+        assert!(RELEASES_URL.contains("/repos/borges-tecnologias/coucou-linux-fork/releases"));
+    }
+
+    #[test]
+    fn the_deb_asset_is_found_by_version_and_arch() {
+        assert!(is_deb_for("coucou-linux-0.8.5_amd64.deb", "0.8.5", "amd64"));
+        assert!(is_deb_for("Coucou_0.8.5_amd64.deb", "0.8.5", "amd64"));
+        assert!(!is_deb_for("coucou-linux-0.8.5_arm64.deb", "0.8.5", "amd64"));
+        assert!(!is_deb_for("coucou-linux-10.8.5_amd64.deb", "0.8.5", "amd64"));
+        assert!(!is_deb_for("coucou-linux-0.8.5_amd64.deb.sha256", "0.8.5", "amd64"));
+        let asset = |name: &str, url: &str| Asset { name: name.into(), url: url.into(), size: 1, digest: None };
+        let release = Release {
+            version: "0.8.5".into(),
+            tag: "v0.8.5".into(),
+            page_url: "https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.5".into(),
+            headline: None,
+            assets: vec![
+                asset("coucou-linux-0.8.5_amd64.deb", "https://evil.example/coucou-linux-0.8.5_amd64.deb"),
+                asset("coucou-linux-0.8.5_amd64.deb", "https://github.com/borges-tecnologias/coucou-linux-fork/releases/download/v0.8.5/coucou-linux-0.8.5_amd64.deb"),
+            ],
+        };
+        let picked = pick_asset(&release, InstallKind::Deb).unwrap();
+        assert!(picked.url.starts_with("https://github.com/"));
+        assert_eq!(pick_asset(&release, InstallKind::Manual), None);
+    }
+
+    #[test]
+    fn the_deb_installs_through_pkexec_apt() {
+        let (program, args) = installer_command(InstallKind::Deb, Path::new("/tmp/x/c_0.8.5_amd64.deb"), None).unwrap();
+        assert_eq!(program, PathBuf::from("/usr/bin/pkexec"));
+        assert_eq!(args, ["/usr/bin/apt-get", "install", "-y", "--allow-downgrades", "/tmp/x/c_0.8.5_amd64.deb"]);
     }
 }

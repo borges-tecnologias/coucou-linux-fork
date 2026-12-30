@@ -239,6 +239,12 @@ export const Bridge = {
 
   reposition: () => call<void>("reposition"),
   fitZoom: (dpr: number) => call<boolean>("fit_zoom", { dpr }),
+  /** The island's size factor; `save` keeps it (the grip let go). Answers the factor applied. */
+  setIslandZoom: (zoom: number, save: boolean) => call<number>("set_island_zoom", { zoom, save }),
+  /** The move grip was pressed: Rust moves the island with the pointer until it is let go. */
+  islandDragStart: () => call<boolean>("island_drag_start"),
+  /** A double click on the move grip: back to the top centre. */
+  islandResetPosition: () => call<void>("island_reset_position"),
 
   /** Displays the island can be pinned to: `key` is what `settings.screen` stores. */
   listMonitors: () => call<{ key: string; label: string }[]>("list_monitors"),
