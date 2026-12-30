@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Coucou updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.8.6",
+      "items": [
+        {
+          "icon": "phone",
+          "title": {
+            "en": "Your iPhone with your PC",
+            "zh-Hans": "你的 iPhone 连上你的电脑",
+            "hi": "आपका iPhone आपके PC के साथ",
+            "es": "Tu iPhone con tu PC",
+            "ar": "هاتف iPhone مع حاسوبك",
+            "fr": "Ton iPhone avec ton PC",
+            "bn": "আপনার iPhone আপনার PC-র সাথে",
+            "pt-BR": "Seu iPhone com o seu PC",
+            "ru": "Ваш iPhone с вашим ПК",
+            "id": "iPhone-mu dengan PC-mu",
+            "de": "Dein iPhone mit deinem PC",
+            "tr": "iPhone'unuz bilgisayarınızla",
+            "ko": "내 iPhone과 PC 연결",
+            "ja": "iPhone を PC と一緒に"
+          },
+          "detail": {
+            "en": "Botan on iPhone pairs with Coucou here: allow with Face ID and answer your agents over Wi-Fi.",
+            "zh-Hans": "iPhone 上的 Botan 可与这里的 Coucou 配对：用面容 ID 允许，并通过 Wi-Fi 回答代理。",
+            "hi": "iPhone पर Botan यहाँ Coucou से जुड़ता है: Face ID से अनुमति दें और Wi-Fi पर एजेंट को जवाब दें।",
+            "es": "Botan en el iPhone se empareja con Coucou aquí: permite con Face ID y responde por Wi-Fi.",
+            "ar": "يقترن Botan على iPhone مع Coucou هنا: اسمح عبر Face ID وأجب وكلاءك عبر Wi-Fi.",
+            "fr": "Botan sur iPhone s'associe à Coucou ici : autorise avec Face ID et réponds par Wi-Fi.",
+            "bn": "iPhone-এ Botan এখানে Coucou-র সাথে যুক্ত হয়: Face ID দিয়ে অনুমতি দিন, Wi-Fi-তে উত্তর দিন।",
+            "pt-BR": "O Botan no iPhone se pareia com o Coucou aqui: permita com Face ID e responda pelo Wi-Fi.",
+            "ru": "Botan на iPhone связывается с Coucou: разрешайте через Face ID и отвечайте по Wi-Fi.",
+            "id": "Botan di iPhone terhubung ke Coucou di sini: izinkan dengan Face ID, jawab lewat Wi-Fi.",
+            "de": "Botan auf dem iPhone koppelt sich mit Coucou: erlauben mit Face ID, antworten per WLAN.",
+            "tr": "iPhone'daki Botan burada Coucou ile eşleşir: Face ID ile izin verin, Wi-Fi'dan yanıtlayın.",
+            "ko": "iPhone의 Botan이 여기 Coucou와 연결됩니다. Face ID로 허용하고 Wi-Fi로 답하세요.",
+            "ja": "iPhone の Botan がここの Coucou とペアリング。Face ID で許可し、Wi-Fi で応答。"
+          }
+        },
+        {
+          "icon": "checklist",
+          "title": {
+            "en": "More from your Android phone",
+            "zh-Hans": "安卓手机能做更多",
+            "hi": "आपके Android फ़ोन से और भी",
+            "es": "Más desde tu Android",
+            "ar": "المزيد من هاتف Android",
+            "fr": "Plus depuis ton Android",
+            "bn": "আপনার Android ফোন থেকে আরও",
+            "pt-BR": "Mais pelo seu Android",
+            "ru": "Больше с Android",
+            "id": "Lebih banyak dari Android",
+            "de": "Mehr vom Android-Handy",
+            "tr": "Android telefonunuzdan daha fazlası",
+            "ko": "Android 폰으로 더 많이",
+            "ja": "Android からもっと"
+          },
+          "detail": {
+            "en": "Send a skin, start tasks with Codex, Cursor Agent or Antigravity, and search your Memory.",
+            "zh-Hans": "发送皮肤，用 Codex、Cursor Agent 或 Antigravity 开始任务，并搜索你的记忆。",
+            "hi": "स्किन भेजें, Codex, Cursor Agent या Antigravity से काम शुरू करें, और मेमोरी खोजें।",
+            "es": "Envía una skin, inicia tareas con Codex, Cursor Agent o Antigravity y busca en tu Memoria.",
+            "ar": "أرسل مظهرًا، وابدأ مهام بـ Codex أو Cursor Agent أو Antigravity، وابحث في ذاكرتك.",
+            "fr": "Envoie un skin, lance une tâche avec Codex, Cursor Agent ou Antigravity, et cherche ta mémoire.",
+            "bn": "স্কিন পাঠান, Codex, Cursor Agent বা Antigravity দিয়ে কাজ শুরু করুন, মেমরিতে খুঁজুন।",
+            "pt-BR": "Envie uma skin, inicie tarefas com Codex, Cursor Agent ou Antigravity e pesquise na Memória.",
+            "ru": "Отправляйте скин, запускайте задачи в Codex, Cursor Agent или Antigravity, ищите в памяти.",
+            "id": "Kirim skin, mulai tugas dengan Codex, Cursor Agent atau Antigravity, dan cari di Memori.",
+            "de": "Skin senden, Aufgaben mit Codex, Cursor Agent oder Antigravity starten, im Gedächtnis suchen.",
+            "tr": "Skin gönderin, Codex, Cursor Agent ya da Antigravity ile görev başlatın, belleğinizde arayın.",
+            "ko": "스킨 보내기, Codex·Cursor Agent·Antigravity로 작업 시작, 메모리 검색.",
+            "ja": "スキンを送る、Codex・Cursor Agent・Antigravity でタスク開始、メモリを検索。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.5",
       "items": [
         {

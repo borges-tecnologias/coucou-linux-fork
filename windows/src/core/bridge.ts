@@ -58,7 +58,7 @@ export interface PhoneRelayStatus {
   url: string;
   hasAccess: boolean;
   state: PhoneRelayState;
-  /** The relay settings are shown: for testers (COUCOU_RELAY_SETTINGS=1), or when a relay is already on. */
+  /** The relay settings are shown (the computer decides; since Android 0.7.0 it always does). */
   shown: boolean;
 }
 
@@ -210,6 +210,10 @@ export interface PhoneLinkQuestion {
 }
 
 export interface PhoneAnswersStatus {
+  enabled: boolean;
+}
+
+export interface PhoneMemoryStatus {
   enabled: boolean;
 }
 
@@ -370,6 +374,9 @@ export const Bridge = {
   phoneAnswersStatus: () => call<PhoneAnswersStatus>("phone_answers_status"),
   /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
   phoneAnswersSetEnabled: (enabled: boolean) => callOrThrow<PhoneAnswersStatus>("phone_answers_set_enabled", { enabled }),
+  phoneMemoryStatus: () => call<PhoneMemoryStatus>("phone_memory_status"),
+  /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
+  phoneMemorySetEnabled: (enabled: boolean) => callOrThrow<PhoneMemoryStatus>("phone_memory_set_enabled", { enabled }),
   phoneDiffsStatus: () => call<PhoneDiffsStatus>("phone_diffs_status"),
   /** Off by default; only from the switch in Settings. Phones are reconnected so they learn about it. */
   phoneDiffsSetEnabled: (enabled: boolean) => callOrThrow<PhoneDiffsStatus>("phone_diffs_set_enabled", { enabled }),

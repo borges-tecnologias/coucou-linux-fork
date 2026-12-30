@@ -1337,6 +1337,21 @@
    "ko": "스스로 깨어나는 에이전트. 일은 그들이, 승인은 당신이.",
    "ja": "自分で起きるエージェント。彼らが働き、あなたが承認する。"
   },
+  "AirDrop can't send these files right now. Check that Wi-Fi and Bluetooth are on.": {
+   "zh-Hans": "AirDrop 现在无法发送这些文件。请检查 Wi-Fi 和蓝牙是否已打开。",
+   "hi": "AirDrop अभी ये फ़ाइलें नहीं भेज सकता। देखें कि Wi-Fi और Bluetooth चालू हैं।",
+   "es": "AirDrop no puede enviar estos archivos ahora. Comprueba que el Wi-Fi y el Bluetooth estén activados.",
+   "ar": "لا يستطيع AirDrop إرسال هذه الملفات الآن. تأكد من تشغيل Wi-Fi وBluetooth.",
+   "fr": "AirDrop ne peut pas envoyer ces fichiers pour l'instant. Vérifie que le Wi-Fi et le Bluetooth sont activés.",
+   "bn": "AirDrop এখন এই ফাইলগুলি পাঠাতে পারছে না। Wi-Fi আর Bluetooth চালু আছে কিনা দেখুন।",
+   "pt-BR": "O AirDrop não consegue enviar esses arquivos agora. Veja se o Wi-Fi e o Bluetooth estão ligados.",
+   "ru": "AirDrop сейчас не может отправить эти файлы. Проверьте, включены ли Wi-Fi и Bluetooth.",
+   "id": "AirDrop belum bisa mengirim file ini. Pastikan Wi-Fi dan Bluetooth menyala.",
+   "de": "AirDrop kann diese Dateien gerade nicht senden. Prüfe, ob WLAN und Bluetooth eingeschaltet sind.",
+   "tr": "AirDrop şu anda bu dosyaları gönderemiyor. Wi-Fi ve Bluetooth'un açık olduğunu kontrol et.",
+   "ko": "지금은 AirDrop으로 이 파일을 보낼 수 없어요. Wi-Fi와 Bluetooth가 켜져 있는지 확인하세요.",
+   "ja": "AirDrop で今このファイルを送信できません。Wi-Fi と Bluetooth がオンか確認してください。"
+  },
   "Alert me when a coin moves {0} %": {
    "zh-Hans": "币价变动 {0} % 时提醒我",
    "hi": "कोई कॉइन {0} % हिले तो सूचित करें",
@@ -4696,6 +4711,21 @@
    "tr": "Bağlantıyı kopyala",
    "ko": "링크 복사",
    "ja": "リンクをコピー"
+  },
+  "Copy path": {
+   "zh-Hans": "复制路径",
+   "hi": "पाथ कॉपी करें",
+   "es": "Copiar ruta",
+   "ar": "نسخ المسار",
+   "fr": "Copier le chemin",
+   "bn": "পাথ কপি করুন",
+   "pt-BR": "Copiar caminho",
+   "ru": "Скопировать путь",
+   "id": "Salin path",
+   "de": "Pfad kopieren",
+   "tr": "Yolu kopyala",
+   "ko": "경로 복사",
+   "ja": "パスをコピー"
   },
   "Correct": {
    "zh-Hans": "更正",
@@ -11926,6 +11956,21 @@
    "tr": "Moonshot anahtarı kaydedildi.",
    "ko": "Moonshot 키 저장 완료!",
    "ja": "Moonshot のキーを保存しました。"
+  },
+  "More options": {
+   "zh-Hans": "更多选项",
+   "hi": "और विकल्प",
+   "es": "Más opciones",
+   "ar": "خيارات أخرى",
+   "fr": "Plus d'options",
+   "bn": "আরও বিকল্প",
+   "pt-BR": "Mais opções",
+   "ru": "Другие действия",
+   "id": "Opsi lainnya",
+   "de": "Weitere Optionen",
+   "tr": "Diğer seçenekler",
+   "ko": "추가 옵션",
+   "ja": "その他のオプション"
   },
   "Most connected": {
    "zh-Hans": "关联最多",

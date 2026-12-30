@@ -106,7 +106,7 @@ O ditado do Flow e o Notetaker estão no Mac por enquanto; Windows e Linux são 
 - 📊 **Uso do plano Codex** *(macOS, build do GitHub)* — uma pílula do Codex ao lado mostra seus limites do Codex e quantos resets grátis ainda restam, lidos da Codex CLI. Ative em Ajustes → Agentes → Uso do plano.
 - 📋 **Declare as ferramentas que você usa** — abra Ajustes → Pílulas ativas e escolha sua ferramenta de trabalho principal (VS Code, Cursor, Codex ou Antigravity), depois ative até mais 4: Gemini CLI, Anthropic, Google AI, OpenAI, Ollama, LM Studio e integrações de serviços *(macOS)*.
 - ✉️ **E-mail no notch** *(build do GitHub no macOS: Apple Mail; Windows: Outlook clássico)* — pesquise em todas as caixas de entrada e filtre (Não lidos, Importantes, Hoje), leia uma mensagem e aja sobre ela: responder, marcar como lida, importante, lixo. Coucou → E-mail organiza as mensagens novas para você com suas regras, palavras proibidas e VIPs, cada ação listada com Desfazer; nada é apagado nunca. Ative **E-mail** no chat e a IA pode preparar um plano — organização, rascunhos de resposta, uma mala direta com a página de um PDF de cada destinatário — que só roda quando você clica em Executar.
-- 📎 **Solte um arquivo no notch** — o Mochi vira uma caixa e o engole; depois faça uma pergunta sobre ele ou envie-o por e-mail *(e-mail: macOS, Mail.app)*.
+- 📎 **Solte um arquivo no notch** — o Mochi vira uma caixa e o engole; depois faça uma pergunta sobre ele ou envie-o por e-mail *(e-mail: macOS, Mail.app)*. No Mac, solte no bloco **AirDrop** para enviá-lo na hora, ou use o menu **…** para Mensagens, Compartilhar, copiar e Finder; vários arquivos vão juntos.
 - 🖥️ **Mochi na área de trabalho** — arraste o Mochi para fora da ilha e solte-o na sua área de trabalho: ele flutua como um companheiro de 120 pt, segue o cursor, usa sua roupa, reage aos alertas voando para casa e voltando, e reaparece onde você o deixou na próxima abertura.
 - 🪟 **Arraste o Mochi para qualquer janela** — anexe aquela janela como contexto para o Claude *(macOS)*.
 - 🔌 **Integrações** — pagamentos do Stripe, workflows do n8n, GitHub (PRs abertos, revisões solicitadas, status de CI), deploys da Vercel, e-mails do Resend, Notion, Cal.com. Cada uma ganha seu próprio Mochizinho colorido.
@@ -124,7 +124,7 @@ O ditado do Flow e o Notetaker estão no Mac por enquanto; Windows e Linux são 
 - 🫥 **Invisível quando ocioso** — se esconde quando nada está rodando, dá uma espiada quando você passa o mouse no notch (a borda de cima da tela no Windows e no Linux).
 - 🖥️ **Qualquer Mac, com ou sem notch** — num iMac, num Mac mini ou num MacBook com a tampa fechada num monitor externo, o Mochi fica numa barrinha no topo da tela. Com vários monitores, escolha a tela dele em Ajustes → Geral, ou deixe-o seguir o mouse *(macOS)*.
 - 📱 **Coucou no iPhone** — suas sessões, aprovações e serviços no bolso, com Live Activities, widgets e Siri. Veja [Coucou no iPhone](#coucou-no-iphone).
-- 🤖 **Coucou para Android** — seus agentes, aprovações com sua digital, perguntas, chat e widgets na tela inicial de um celular Android, conectado ao Coucou no Windows ou no Linux pelo seu Wi-Fi. Por [@Rhytam23](https://github.com/Rhytam23). Veja [Coucou para Android](#coucou-para-android).
+- 🤖 **Coucou para Android** — seus agentes, aprovações com sua digital, perguntas, chat e widgets na tela inicial de um celular Android, conectado ao Coucou no seu Mac *(build do GitHub)*, no Windows ou no Linux pelo seu Wi-Fi. Por [@Rhytam23](https://github.com/Rhytam23). Veja [Coucou para Android](#coucou-para-android).
 - 📅 **Resumo semanal** *(macOS)* — toda segunda-feira de manhã o Coucou mostra um resumo da semana anterior: tempo programando, sessões, arquivos, linhas alteradas, comandos, permissões, agente e projeto principais, dia mais movimentado e sessão mais longa. Compartilhe como uma imagem 1080 × 1920 com o Mochi — nomes de projetos opcionais. Tudo local, sem sincronização.
 - 🌍 **16 idiomas** — English, 简体中文, 繁體中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, Türkçe, ไทย, 한국어, 日本語. Escolha um em Ajustes → Geral → Idioma; chinês tradicional e tailandês estão só no Mac por enquanto. Traduções da comunidade são bem-vindas.
 - 🔒 **Privado por concepção** — sem telemetria, sem conta. As chaves ficam no Keychain do macOS, no Gerenciador de Credenciais do Windows ou no Secret Service do Linux (GNOME Keyring, KWallet). O app só fala com os serviços que você conecta (e, se você concordar, com a API de releases do GitHub para avisar sobre novas versões).
@@ -188,6 +188,7 @@ As versões do macOS são publicadas com tags `v*`. Veja o [CHANGELOG.md](CHANGE
 
 | Versão | Data | Destaques |
 |---------|------|------------|
+| [0.11.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.11.0) | 29 dez 2026 | AirDrop, Mensagens e Compartilhar pelo notch, vários arquivos de uma vez; as respostas do iPhone chegam mais rápido ao Mac; chat, tarefas e memória pelo celular Android; Yandex Music; um resumo do Telegram e do WhatsApp mais claro |
 | [0.10.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0) | 4 dez 2026 | Equipes de Mochis com um líder; Mochis no Telegram e no WhatsApp; PR Triage; crie seu próprio Mochi em 4 passos; Mochis da comunidade; a Memória guarda suas cópias e capturas de tela |
 | [0.9.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1) | 1 dez 2026 | Todos os Mochis prontos na nuvem menos o Memory Gardener: triagem, correções noturnas, CI, dependências, releases, Ship Log, Prod Watch; as mudanças voltam como PR em rascunho com o seu clique |
 | [0.9.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0) | 1 dez 2026 | Uma nova primeira abertura com o Mochi no notch; Coucou Cloud, Mochis que revisam seus PRs enquanto o Mac dorme (US$ 9/mês, sua chave da Anthropic); Planos; Ajustes num só lugar |
@@ -226,6 +227,7 @@ Windows e Linux são lançados juntos, com as tags `windows-v*` e `linux-v*`. O 
 
 | Windows e Linux | Data | Destaques |
 |---------|------|------------|
+| 0.8.6 · [Linux](https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.6) | 30 dez 2026 | As novidades de PC da 0.11.0 do desenvolvedor: o Botan no iPhone pareado com o PC (aprovações com Face ID e respostas pelo celular, direto pelo Wi-Fi), mais pelo celular Android (enviar uma skin, iniciar tarefas com Codex, Cursor Agent ou Antigravity, pesquisar na Memória), "Fora do Wi-Fi de casa" sempre visível em Ajustes → Celular Android |
 | 0.8.5 · [Linux](https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.5) (correções para Ubuntu 26.04) | 30 dez 2026 | Atualização com um clique a partir deste fork (Ajustes → Atualizações e uma faixa na janela), tamanho da ilha (5 tamanhos ou uma alça para arrastar), transparência e posição, uma pílula do Flow que pode ser movida, sem bloco preto na abertura, sem mais congelar a área de trabalho com NVIDIA (o renderizador DMA-BUF do WebKit vazava fences da GPU), atalhos globais e o segurar-para-falar do Flow no GNOME Wayland (`fr.louisraille.coucou.desktop` para o portal), o npm install do brain a partir do AppImage, Spotify aberto com o seu próprio ambiente |
 | 0.8.4 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4) | 15 dez 2026 | A memória não gasta mais seu limite do Claude sem pedir, Conectar o Claude Code no Windows, um Grafo legível |
 | 0.8.3 · [Windows](https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3) · [Linux](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3) | 10 dez 2026 | O Grafo aparece em qualquer placa de vídeo, profundidade de leitura da Memória, Conectar o Claude Code corrigido |
@@ -253,6 +255,9 @@ O Coucou para Android, por [@Rhytam23](https://github.com/Rhytam23), é lançado
 
 | Android | Data | Destaques |
 |---------|------|------------|
+| [0.7.2](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2) | 27 dez 2026 | O resumo do ano espera até o celular ter contado 3 dias do ano |
+| [0.7.1](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.1) | 27 dez 2026 | O resumo do ano vira uma história: slides animados em tela cheia com o Mochi, claro e escuro, e uma imagem para compartilhar |
+| 0.7.0 (não lançada) | – | Permitir rodar em segundo plano com um toque para os pedidos chegarem ao celular bloqueado, 26 skins no guarda-roupa do Mochi, as nove roupas novas, um Mochi mais leve em telas de 120 Hz, deploy do relay com um clique, um tema de inverno, um resumo do ano, o quarto do Mochi, escolha do agente numa nova tarefa e busca na memória (essas duas precisam do app do Windows atualizado), hora da festa |
 | [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) | 21 nov 2026 | Inicie uma sessão do Claude Code no seu computador Windows ou Linux pelo celular (desligado por padrão, modo de permissão padrão), alertas falados quando um agente precisa de você ou termina |
 | [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.5.0) | 13 nov 2026 | Deslize a ilha para cima para guardá-la, nada se perde com o deslize (notificações silenciosas), esconda a ilha no Não Perturbe, mais seis idiomas (16 traduções), uma conexão via relay mais estável para testadores |
 | [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.4.0) | 3 nov 2026 | Funciona com um Mac, assim como com Windows e Linux; a ilha volta ao centro numa resolução de tela menor |
@@ -336,10 +341,10 @@ O **Coucou para Linux 0.6.0** saiu (x86_64): [AppImage](https://github.com/Louis
 - **Fedora / openSUSE**: `sudo dnf install ./Coucou-Linux-*.rpm`
 
 **Ubuntu 26.04 / GNOME no Wayland** — baixe o
-[`coucou-linux-0.8.5_amd64.deb`](https://github.com/borges-tecnologias/coucou-linux-fork/releases/tag/v0.8.5)
+[`coucou-linux-0.8.6_amd64.deb`](https://github.com/borges-tecnologias/coucou-linux-fork/releases/latest)
 da Release (ou compile a partir de `windows/`: `npm install`, depois
 `npm run tauri build -- --bundles deb`) e instale com
-`sudo apt install ./coucou-linux-0.8.5_amd64.deb`. Depois disso o próprio Coucou se atualiza. Na primeira abertura o GNOME mostra
+`sudo apt install ./coucou-linux-0.8.6_amd64.deb`. Depois disso o próprio Coucou se atualiza. Na primeira abertura o GNOME mostra
 sua própria janela para confirmar os atalhos globais do Coucou (e a tecla de
 segurar-para-falar do Flow): aceite. Depois você muda essas teclas em **Configurações → Teclado → Ver e
 personalizar atalhos → Aplicativos → Coucou**. Se você recusou uma vez, abra o Coucou
@@ -500,7 +505,7 @@ No Mac, abra o Coucou pelo Dock ou pela barra de menus: a janela tem todos os aj
 | **Servidor Ollama** *(macOS)* | chat com modelos locais via Ollama | Ajustes → Chat → Modelos locais → **Conectar** |
 | **Servidor LM Studio** *(macOS)* | chat com modelos locais via LM Studio | Ajustes → Chat → Modelos locais → **Conectar** |
 | **iPhone** *(macOS)* | sessões, aprovações, perguntas e o Mochi no seu iPhone | Ajustes → Geral → iPhone · seu iCloud privado, veja [docs/IPHONE.md](docs/IPHONE.md) |
-| **Celular Android** *(Windows, Linux)* | sessões, aprovações, perguntas e chat no seu celular Android | Ajustes → Celular Android · desligado por padrão, só na sua rede local, veja [android/README.md](android/README.md) |
+| **Celular Android** *(build do GitHub no macOS, Windows, Linux)* | sessões, aprovações, perguntas e chat no seu celular Android | Ajustes → Celular Android · desligado por padrão, só na sua rede local, veja [android/README.md](android/README.md) |
 | **Pílulas ativas** *(macOS)* | escolher quais ferramentas e agentes aparecem na ilha | Ajustes → Pílulas ativas |
 | **Ditado do Flow** *(macOS, build do GitHub)* | segure uma tecla, fale, as palavras são coladas | Coucou → Flow → Ajustes · as permissões de Acessibilidade e Microfone |
 | **Parakeet** *(macOS, Apple silicon)* | ditado offline, mais preciso | Coucou → Flow → Ajustes → Reconhecimento → **Baixar** (cerca de 650 MB) |
